@@ -10,7 +10,7 @@ Ein kleiner Drehteller, der Gegenstände Schritt für Schritt dreht und dabei di
 
 **[3D-Modell und Bauanleitung im Browser öffnen](https://claude.ai/artifact/J4LPir2EepZyXHv8oRAQ3f)**: Der Tab „Build it“ zeigt alle Teile und Schritte, „Try it“ die Bewegung.
 
-**[Bestellliste](BESTELLLISTE.md)**: alle Kaufteile mit Shop, Artikelnummer und Preis.
+**[Einkaufsliste](einkaufsliste/index.html)**: alle Kaufteile zum Abhaken, mit Shop, Link und Preis. Zum Benutzen die Datei herunterladen und im Browser öffnen.
 
 ## Eckdaten
 
@@ -31,11 +31,10 @@ Ein kleiner Drehteller, der Gegenstände Schritt für Schritt dreht und dabei di
 print/          Druckdateien: 3MF für den Bambu Lab P2S, dazu STL je Teil
 cad/            STEP-Datei der ganzen Baugruppe
 cad/partdown/   Quelldateien des Modells (Partdown, Format von Claude 3D Builds)
-bestellliste/   Bestellliste zum Abhaken als Webseite, dazu das Skript, das sie erzeugt
 zeichnung/      Technische Zeichnung: SolidCraft-Datei, PDF und das Skript, das beide erzeugt
 schaltplan/     Schaltplan als Webseite, dazu das Skript, das ihn erzeugt
 drehteller/     Programm für den ESP32 (Arduino)
-einkaufsliste/  Zweite, unabhängig recherchierte Einkaufsliste als Webseite, mit teils anderen Shops
+einkaufsliste/  Einkaufsliste zum Abhaken als Webseite
 docs/bilder/    Bilder für diese Seite
 ```
 
