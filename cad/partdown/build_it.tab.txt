@@ -41,7 +41,8 @@
    "name": "Schrumpfschlauch, Lötzinn"
   },
   {
-   "name": "Kabelbinder, 2,5 mm breit",
+   "name": "Kabelbinder, 2,5 mm breit, etwa 200 mm lang",
+   "note": "100 mm sind zu kurz: Zwei laufen einmal um die ganze Platine.",
    "count": 3
   },
   {
@@ -118,7 +119,7 @@
   },
   {
    "title": "Befestige Platine, Wandler und Sicherung",
-   "note": "Lege die Platine in die vier Ecken, die freie Schmalseite mit dem Kondensator nach vorn.\nZieh je einen Kabelbinder durch die Schlitze.\nKlebe den Spannungswandler mit Schaumklebeband auf.\nLege den Sicherungshalter in die Wiege, ein Kabelbinder hält ihn. Sicherung 2 A einsetzen.",
+   "note": "Lege die Platine in die vier Ecken, die freie Schmalseite mit dem Kondensator nach vorn.\nZieh je einen Kabelbinder durch die Schlitze.\nKlebe den Spannungswandler mit Schaumklebeband auf.\nLeg den Sicherungshalter auf die Wiege, ein Kabelbinder hält ihn. Er liegt auf den Kanten, nicht am Boden. Sicherung 2 A einsetzen.",
    "moves": [
     {
      "add": "board",
@@ -265,7 +266,7 @@
      ],
      "to": [
       "fuse_holder",
-      22.5,
+      24,
       0,
       0
      ]
@@ -281,7 +282,7 @@
      ],
      "from": [
       "fuse_holder",
-      -22.5,
+      -24,
       0,
       0
      ],
