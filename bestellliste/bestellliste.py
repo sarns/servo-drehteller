@@ -4,6 +4,7 @@ Aufruf im Hauptordner des Repos: python3 bestellliste/bestellliste.py
 """
 import html
 from pathlib import Path
+from urllib.parse import quote_plus
 
 STAND = '26.12.2026'
 RD = 'https://www.reichelt.de/de/de/shop/produkt/'
@@ -23,7 +24,8 @@ SHOPS = [
          RE + 'built-in-stereo-jack-socket-3-pin-3-5-mm-cliff-fc681374v-p228160.html?r=1', 1, 140,
          'Prüfen: Das Gewinde muss durch 3 mm Wand reichen und noch die Mutter fassen. Die Länge ist nicht angegeben.'),
         ('sicherungshalter', '1', 'Sicherungshalter 5 × 20 mm mit Litze', 'SCH 8601.2001.08',
-         RD + 'sicherungshalter_fuer_5_x_20_mm_32_v_6_3_a_schwarz-243302', 1, 265, ''),
+         RD + 'sicherungshalter_fuer_5_x_20_mm_32_v_6_3_a_schwarz-243302', 1, 265,
+         'Ein anderer darf höchstens 48 × 16 mm groß sein.'),
         ('sicherung', '3', 'Feinsicherung 5 × 20 mm, 2 A flink', 'SCH 0001.1007',
          RD + 'sicherung_5x20_flink_2a-446630', 3, 29, 'Eine zum Einbauen, zwei als Ersatz.'),
         ('diode', '1', 'Schottky-Diode SB540', 'SB 540', RD + 'schottkydiode_40_v_5_a_do-201ad-16066', 1, 16, ''),
@@ -51,11 +53,12 @@ SHOPS = [
     ]),
     ('Roboter-Bausatz', 'Zuzüglich Versand, frei ab 99 €. Die Preise sind dort „ab“-Preise, einzeln kann es mehr kosten.', [
         ('esp32', '1', 'ESP32 NodeMCU, 30-polig', 'RBS12259',
-         RB + 'esp32-nodemcu-entwicklungsboard-esp-wroom-32', 1, 765, ''),
+         RB + 'esp32-nodemcu-entwicklungsboard-esp-wroom-32', 1, 765,
+         'Ein anderes Board darf höchstens 28 × 51 mm groß sein und braucht 2 × 15 Pins.'),
         ('treiber', '1', 'Motortreiber TMC2209, BigTreeTech V1.3', 'RBS18266',
          RB + 'bigtreetech-tmc2209-v1.3-schrittmotortreiber-uart', 1, 654, 'Prüfen: Ein Kühlkörper muss dabei sein.'),
         ('wandler', '1', 'Spannungswandler, 22 × 17 × 4 mm', 'RBS11139',
-         RB + 'mini-spannungswandler-step-down-modul-3a', 1, 99, ''),
+         RB + 'mini-spannungswandler-step-down-modul-3a', 1, 99, 'Ein anderer muss dieselben Maße haben.'),
         ('drehgeber', '1', 'Drehgeber KY-040, 3 Stück', 'RBS10069',
          RB + 'drehencoder-drehgeber-modul-ky-040-3-stueck', 1, 275,
          'Prüfen: Er braucht ein Gewinde M7 mit Mutter. Manche Ausführungen haben keins.'),
@@ -90,12 +93,49 @@ SHOPS = [
          1, 379, 'Soll etwa 1 mm dick sein. Der Shop nennt die Dicke nicht.'),
     ]),
 ]
+# Suchwörter für Amazon, falls alles aus einem Shop kommen soll. Die Treffer sind nicht geprüft.
+AMAZON = {
+    'netzteil': 'Netzteil 12V 2A 5,5x2,1mm Plus innen',
+    'kamerakabel': 'Klinkenkabel 2,5mm auf 3,5mm Stecker Stecker stereo 3-polig',
+    'klinkenbuchse': 'Klinkenbuchse 3,5mm stereo Einbau Gewinde M8 Mutter löten',
+    'sicherungshalter': 'Sicherungshalter 5x20mm Kabel inline',
+    'sicherung': 'Feinsicherung 5x20mm 2A flink',
+    'diode': 'Schottky Diode SB540 1N5822',
+    'optokoppler': 'PC817 Optokoppler DIP-4',
+    'widerstand': 'Widerstand 220 Ohm Metallschicht',
+    'elko': 'Elko 100uF 35V radial',
+    'platine': 'Lochrasterplatine 5x7cm doppelseitig',
+    'steckkabel': 'Jumper Kabel 20cm Buchse Buchse',
+    'kabelbinder': 'Kabelbinder 200mm x 2,5mm',
+    'litze-duenn': 'Litze 0,14mm² Set',
+    'litze-dick': 'Zwillingslitze 2x0,5mm² rot schwarz',
+    'usb-kabel': 'Micro USB Datenkabel 1m',
+    'esp32': 'ESP32 DevKit WROOM-32 30 Pin',
+    'treiber': 'TMC2209 V1.3 Schrittmotortreiber Kühlkörper',
+    'wandler': 'MP1584 Step Down Modul 22x17mm',
+    'drehgeber': 'KY-040 Drehgeber Gewinde Mutter',
+    'strombuchse': 'DC Buchse 5,5x2,1mm Einbau Gewinde M11 Mutter',
+    'buchsenleiste': 'Buchsenleiste 2,54mm 40 polig einreihig',
+    'schrumpfschlauch': 'Schrumpfschlauch Sortiment',
+    'loetzinn': 'Lötzinn 1mm 100g',
+    'petg': 'PETG Filament 1,75mm 1kg schwarz',
+    'kugeln': 'Stahlkugeln 6mm 50 Stück',
+    'm3x8': 'Zylinderschraube M3x8 DIN 912',
+    'm3x10': 'Zylinderschraube M3x10 DIN 912',
+    'm3x10-senk': 'Senkschraube M3x10 DIN 7991',
+    'fuesse': 'Gummifüße selbstklebend rund 12mm x 3mm schwarz',
+    'klebeband': 'Schaumklebeband doppelseitig 1mm',
+}
 INTRO = 'Hak ab, was du schon hast oder bestellt hast. Der Rest ist noch zu kaufen. Den NEMA-17-Motor hast du schon, er fehlt hier.'
-FUSS = f'Preise mit Mehrwertsteuer, Stand 24. bis {STAND}. Preis und Bestand können sich ändern. Bestellt ist nichts.'
+FUSS = f'Preise mit Mehrwertsteuer, Stand 24. bis {STAND}. Preis und Bestand können sich ändern. Bestellt ist nichts. Die Amazon-Links öffnen nur eine Suche, Treffer und Preise dort sind nicht geprüft.'
 
 
 def euro(cent):
     return f'{cent // 100},{cent % 100:02d} €'
+
+
+def amazon(key):
+    return 'https://www.amazon.de/s?k=' + quote_plus(AMAZON[key])
 
 
 def summe(teile):
@@ -108,11 +148,11 @@ def markdown():
          '[`bestellliste/index.html`](bestellliste/index.html) herunterladen und im Browser öffnen.', '', FUSS, '']
     for name, info, teile in SHOPS:
         z += [f'## {name}: {euro(summe(teile))}', '', info, '']
-        for _, menge, teil, artikel, url, n, cent, hinweis in teile:
+        for key, menge, teil, artikel, url, n, cent, hinweis in teile:
             preis = 'Preis offen' if cent is None else euro(n * cent)
             if cent is not None and n > 1:
                 preis += f' ({n} × {euro(cent)})'
-            z.append(f'- [ ] **{teil}**, gebraucht: {menge}. [{artikel}]({url}), {preis}'
+            z.append(f'- [ ] **{teil}**, gebraucht: {menge}. [{artikel}]({url}), {preis}, [Amazon-Suche]({amazon(key)})'
                      + (f'<br>{hinweis}' if hinweis else ''))
         z.append('')
     z += [f'**Zusammen: {euro(sum(summe(t) for _, _, t in SHOPS))}** ohne Versand und ohne die dicke Litze.', '',
@@ -132,7 +172,8 @@ def webseite():
             packung = f'{n} × {e(artikel)}' if n > 1 else e(artikel)
             zeilen += (f'<li><input type="checkbox" id="{key}" data-cent="{wert}"><label for="{key}"><b>{e(teil)}</b>'
                        f'<span>Gebraucht: {e(menge)}</span>' + (f'<em>{e(hinweis)}</em>' if hinweis else '')
-                       + f'</label><p><strong>{preis}</strong><a href="{e(url)}" target="_blank" rel="noopener">{packung}</a></p></li>\n')
+                       + f'</label><p><strong>{preis}</strong><a href="{e(url)}" target="_blank" rel="noopener">{packung}</a>'
+                       f'<a href="{e(amazon(key))}" target="_blank" rel="noopener">Amazon-Suche</a></p></li>\n')
         teile_html += (f'<section><header><h2>{e(name)}</h2><output>{euro(summe(teile))}</output></header>'
                        f'<p class="info">{e(info)}</p><ul>\n{zeilen}</ul></section>\n')
     vorlage = Path(__file__).with_name('vorlage.html').read_text(encoding='utf-8')
