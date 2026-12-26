@@ -3,6 +3,8 @@
 Ein kleiner Drehteller, der Gegenstände Schritt für Schritt dreht und dabei die Kamera auslöst. Er nutzt einen NEMA-17-Schrittmotor, einen ESP32 und Teile aus dem 3D-Drucker.
 
 > **Status (2026-12-26): Entwurf, noch nicht gebaut.** Festigkeit, Wärme und Bewegung sind nur gerechnet und simuliert. Die Schaltung ist nicht aufgebaut, und das Programm lief noch nie auf einem ESP32. Lass den Entwurf vor dem Benutzen von jemandem mit Fachkenntnis prüfen.
+>
+> **Gehäuse noch nicht drucken:** Zu den Löchern für Strom- und Kamerabuchse wurden keine passenden Buchsen gefunden. Die Löcher müssen erst angepasst werden.
 
 ![Ansicht des Drehtellers](docs/bilder/ansicht.png)
 
@@ -29,6 +31,7 @@ cad/            STEP-Datei der ganzen Baugruppe
 cad/partdown/   Quelldateien des Modells (Partdown, Format von Claude 3D Builds)
 schaltplan/     Schaltplan als Webseite, dazu das Skript, das ihn erzeugt
 drehteller/     Programm für den ESP32 (Arduino)
+einkaufsliste/  Abhakbare Einkaufsliste mit Shops und Preisen (Stand 26.12.2026)
 docs/bilder/    Bilder für diese Seite
 ```
 
