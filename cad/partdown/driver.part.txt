@@ -1,0 +1,17 @@
+partdown 2
+part "Motortreiber TMC2209" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#5b6f8f"
+  bought
+  designation "TMC2209 Treibermodul mit Kühlkörper"
+  sketch header_plan on xy { strips = rect(2.5, 20.3, center: [-6.4, 0]) + rect(2.5, 20.3, center: [6.4, 0]) }
+  headers = extrude(header_plan, 8.6)
+  sketch pcb_plan on xy(8.5) { board = rect(15.3, 20.4) }
+  pcb = extrude(pcb_plan, 1.6)
+  sketch sink_plan on pcb.top { fins = repeat(rect(1.2, 9), at: row(from: [-4, 0], to: [4, 0], count: 5)) }
+  fins = extrude(sink_plan, 6)
+  sketch sink_base on pcb.top { base = rect(9.2, 9) }
+  sink = extrude(sink_base, 1.5)
+  color fins + sink "#c4c8ca"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Achse des Drehgebers" {
+  material "1018 steel"
+  color "#cfd3d6"
+  bought
+  designation ""
+  mass 3 g
+  // why: eigenes Teil, weil sich nur die Achse mit dem Knopf dreht
+  sketch axle_plan on xy(7.1) { rod = circle(d: 6) }
+  axle = extrude(axle_plan, 12.9)
+  sketch flat_plan on xy(20) { side = rect(6, 12, center: [4.5, 0]) }
+  axle_flat = cut(flat_plan, depth: 12)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

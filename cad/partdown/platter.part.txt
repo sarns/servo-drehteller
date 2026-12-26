@@ -1,0 +1,50 @@
+partdown 2
+part "Drehteller" {
+  // why: PETG statt PLA, weil die Nabe auf der warmen Motorwelle sitzt
+  material "PETG"
+  color "#ece7dc"
+  // why: sechs Wände, damit die D-Bohrung in der Nabe rundum voll gedruckt ist
+  made by print(walls: 6, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PLA", warning "PLA wird ab etwa 55 °C weich, der Motor kann es verformen"
+  or made by print(process: "SLS"), material "PA12"
+
+  param platter_d: length = 200 in 190..210 "Tellerdurchmesser"
+  param motor_len: length = 40 in 34..60 "Motorlänge"
+  param shaft_len: length = 24 in 20..30 "Wellenlänge"
+  param shaft_d: length = 5 in 4..8 "Wellendurchmesser"
+  param shaft_flat: length = 4.5 in 3..8 "Welle über die Abflachung"
+  param play: length = 0.2 in 0..0.5 "Spiel auf der Welle"
+  let face = 7 + motor_len
+  let top_z = face + shaft_len + 4
+  let under = top_z - 6.5
+  let r = platter_d / 2
+
+  // Teller mit dünner Kante und Nabe darunter, in einem Stück
+  sketch half_section on xz {
+    half = polygon([[0, face + 8], [11, face + 8], [11, under - 4], [15, under], [82, under], [r, top_z - 2], [r, top_z], [0, top_z]])
+  }
+  disc = revolve(half_section, axis: y)
+
+  // D-förmige Aufnahme: der Teller lässt sich nach oben abziehen
+  sketch shaft_plan on xy(face + 8) {
+    round_part = circle(d: shaft_d + play)
+    flat_side = rect(shaft_d, shaft_d * 2, center: [shaft_flat - shaft_d / 2 + play / 2 + shaft_d / 2, 0])
+    outline = round_part - flat_side
+  }
+  shaft_socket = cut(shaft_plan, depth: shaft_len - 7, from: 7 - shaft_len)
+  // why: kurze Einführung, damit die Abflachung auf etwa 14 mm Länge anliegt
+  sketch entry_plan on xy(face + 10) { bore = circle(d: shaft_d + 1.2) }
+  entry = cut(entry_plan, depth: 3)
+
+  // Winkelmarken alle 10 Grad, längere alle 30 Grad
+  sketch marks_plan on disc.top {
+    short = spin(rect(3, 0.7, center: [r - 3.5, 0]), count: 36)
+    long = spin(rect(6, 0.7, center: [r - 5, 0]), count: 12)
+    outline = short + long
+  }
+  marks = cut(marks_plan, depth: 0.4)
+
+  // Die Oberseite liegt auf dem Druckbett und wird so glatt wie dieses
+  frame print_bed = place(disc.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

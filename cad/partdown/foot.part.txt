@@ -1,0 +1,11 @@
+partdown 2
+part "Gummifuß" {
+  material "Rubber" (density: 0.0012 g/mm3)
+  color "#5a5d5f"
+  bought
+  designation "Klebefuß Gummi, 12 mm Durchmesser, 3 mm hoch"
+  sketch plan on xy { disc = circle(d: 12) }
+  pad = extrude(plan, 3)
+  soft = chamfer(edges(pad.top), 0.6)
+  frame stick = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

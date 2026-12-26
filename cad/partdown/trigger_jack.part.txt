@@ -1,0 +1,15 @@
+partdown 2
+part "Kamerabuchse 3,5 mm" {
+  material "ABS"
+  color "#606468"
+  bought
+  designation "Klinkenbuchse 3,5 mm stereo, Einbau, Gewinde M8, für 3 mm Wandstärke, mit Mutter"
+  // Gewindehals, steht außen für die Mutter über
+  sketch neck_plan on xy(4) { rod = circle(d: 8) }
+  neck = extrude(neck_plan, 7.2, down: true)
+  sketch case_plan on xy(-3) { barrel = circle(d: 11) }
+  case = extrude(case_plan, 14, down: true)
+  sketch socket_plan on neck.start { bore = circle(d: 3.6) }
+  socket = cut(socket_plan, depth: 11)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Drehgeber mit Taster" {
+  material "1018 steel"
+  color "#b9bec1"
+  bought
+  designation "KY-040 Drehgeber, Achse 6 mm D-Form, 20 mm"
+  mass 6 g
+  // Null liegt an der Innenseite der Wand, die Achse zeigt nach +Z
+  sketch case_plan on xy(-6.5) { box = rect(12.4, 12.4) }
+  case = extrude(case_plan, 6.5)
+  sketch pcb_plan on xy(-8.1) { board = rect(19, 26, center: [0, -2]) }
+  pcb = extrude(pcb_plan, 1.7)
+  color pcb "#5b6f8f"
+  sketch bush_plan on xy { rod = circle(d: 7) }
+  bush = extrude(bush_plan, 7)
+  sketch pins_plan on xy(-8.1) { pins = repeat(rect(0.7, 0.7), at: row(from: [-5, -13], to: [5, -13], count: 5)) }
+  pins = extrude(pins_plan, 6, down: true)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

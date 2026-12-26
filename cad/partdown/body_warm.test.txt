@@ -1,0 +1,98 @@
+{
+ "title": "Gehäuse warm",
+ "format": "2.127",
+ "target": 3,
+ "maxDeflection_mm": 0.5,
+ "body": "body",
+ "dependsOn": [
+  "motor",
+  "motor_plate",
+  "floor",
+  "platter"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dhkyetd2166136261:05dw5,2exv5 qtknx 111as 0.255 84000 0 0 2.5 28,2hyzw,6q8um,85jp9,8fuu8 d4705 gxozi 0.0924 282000 0 0 0 7.5,991gl,cie9w,czyni,et3h2,h9ag5,ia8bz,k22pa,lslme,modrc,nvdmf,nzzpq,txjde,wvm2j,xl76m,xp1eo,y2u18 eh7fa 6desf 0.0193 21900 0 0 0 49,y7hi0,zs2za tzpbd ncfea 0.236 799000 0 0 0 65",
+  "touchedWhenRun": [1,1,1,1,1,1,1,1,1],
+  "ranOn": "dhkyetd2166136261z 805432522 4122628492 [0,0,1] 3983248413 34"
+ },
+ "partBox": [
+  [-92.2,-92.2,3],
+  [92.18,92.16,64.06]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600000,
+ "allowances": [
+  {
+   "name": "bei etwa 60 °C",
+   "strength": 0.5,
+   "stiffness": 0.5
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Säule 1",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [50.65,50.65,6] to [64.73,64.73,6] 0t7z-seke-47-dsu3-qnm5-@jxwr"
+   ]
+  },
+  {
+   "name": "Säule 2",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [-64.73,50.65,6] to [-50.65,64.73,6] 0t7z-bkrc-47-96y2-polm-@jxwr"
+   ]
+  },
+  {
+   "name": "Säule 3",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [-64.73,-64.73,6] to [-50.65,-50.65,6] 0t7z-lbb2-47-dsu3-qnm5-@jxwr"
+   ]
+  },
+  {
+   "name": "Säule 4",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [50.65,-64.73,6] to [64.73,-50.65,6] 0t7z-em1k-47-96y2-polm-@jxwr"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pfosten 1",
+   "faces": [
+    "motor_posts flat [0,0,-1] from [26.5,-4.5,51] to [35.5,4.5,51] 0t7z-b7ig-72-ojpc-4qll-@ujm4"
+   ],
+   "newtons": [0,3.63,-0.980665]
+  },
+  {
+   "name": "Pfosten 2",
+   "faces": [
+    "motor_posts flat [0,0,-1] from [-4.5,26.5,51] to [4.5,35.5,51] 0t7z-ja68-72-8049-7z20-@ujm4"
+   ],
+   "newtons": [-3.63,0,-0.980665]
+  },
+  {
+   "name": "Pfosten 3",
+   "faces": [
+    "motor_posts flat [0,0,-1] from [-35.5,-4.5,51] to [-26.5,4.5,51] 0t7z-nbtd-72-ojpc-4qll-@ujm4"
+   ],
+   "newtons": [0,-3.63,-0.980665]
+  },
+  {
+   "name": "Pfosten 4",
+   "faces": [
+    "motor_posts flat [0,0,-1] from [-4.5,-35.5,51] to [4.5,-26.5,51] 0t7z-r8c9-72-8049-7z20-@ujm4"
+   ],
+   "newtons": [3.63,0,-0.980665]
+  },
+  {
+   "name": "Teller mit 2 kg",
+   "faces": [
+    "ball_race flat [0,0,1] from [-75.6,-75.6,61.86] to [75.6,75.6,61.86] 0t7z-lpm3-2-@wpqt"
+   ],
+   "spot": [0,-75,61.86],
+   "newtons": [0,0,-21.57463]
+  }
+ ]
+}

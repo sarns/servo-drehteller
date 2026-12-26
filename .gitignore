@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Slicer
+*.gcode
+*.gcode.3mf
+
+.claude/settings.local.json

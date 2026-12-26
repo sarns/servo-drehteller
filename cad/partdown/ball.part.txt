@@ -1,0 +1,10 @@
+partdown 2
+part "Stahlkugel 6 mm" {
+  material "304 stainless"
+  color "#cfd3d6"
+  bought
+  designation "Stahlkugel 6 mm"
+  sketch half on xz { half = path([0, -3], arc([0, 3], through: [3, 0])) }
+  ball_body = revolve(half, axis: y)
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

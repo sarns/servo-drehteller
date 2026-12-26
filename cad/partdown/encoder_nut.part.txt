@@ -1,0 +1,11 @@
+partdown 2
+part "Mutter des Drehgebers" {
+  material "1018 steel"
+  color "#c4c8ca"
+  bought
+  designation ""
+  // Sitzt außen in der Mulde, unter dem Knopf
+  sketch nut_plan on xy(3) { nut = ngon(6, across: 10) - circle(d: 7) }
+  nut = extrude(nut_plan, 2)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

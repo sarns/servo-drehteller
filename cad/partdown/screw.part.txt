@@ -1,0 +1,15 @@
+partdown 2
+part "Zylinderschraube M3" {
+  material "1018 steel"
+  color "#a9adb0"
+  bought
+  designation "ISO 4762 M3 x {length}"
+  param length: length = 8 in 5..20 "Länge"
+  sketch head_plan on xy { disc = circle(d: 5.5) }
+  head = extrude(head_plan, 3)
+  sketch rod_plan on xy { rod = circle(d: 3) }
+  rod = extrude(rod_plan, length, down: true)
+  sketch hex_plan on head.top { hex = ngon(6, across: 2.5) }
+  hex = cut(hex_plan, depth: 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

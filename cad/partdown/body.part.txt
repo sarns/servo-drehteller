@@ -1,0 +1,111 @@
+partdown 2
+part "Gehäuse" {
+  // why: PETG statt PLA, weil der warme Motor an den Pfosten hängt
+  material "PETG"
+  color "#6b7a78"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 3, infill: 15), material "PLA", warning "PLA wird ab etwa 55 °C weich, der Motor kann es verformen"
+  or made by print(process: "SLS"), material "PA12"
+
+  param motor_len: length = 40 in 34..60 "Motorlänge"
+  param shaft_len: length = 24 in 20..30 "Wellenlänge"
+  param wall: length = 3 in 2.4..4 "Wandstärke"
+  param pilot_d: length = 2.6 in 2.4..2.9 "Kernloch für M3-Schrauben"
+  param camera_d: length = 8.3 in 6.2..8.5 "Loch für die Klinkenbuchse (M8: 8,3 mm)"
+  let deck_z = 7 + motor_len + shaft_len - 6.943
+  let deck_under = deck_z - 5
+  let knob_z = deck_z * 0.53
+  let back_z = max(deck_z * 0.4, 25.6)
+  let diag = 78 * cos(45 deg)
+  let columns = [[diag, diag], [-diag, diag], [-diag, -diag], [diag, -diag]]
+  let posts_at = [[31, 0], [0, 31], [-31, 0], [0, -31]]
+
+  // Außenform: sanft gewölbte Wand, oben die Platte unter dem Teller
+  sketch outer_half on xz {
+    half = path([0, 3], line([91, 3]), line([92, 4]), arc([84, deck_z - 1.2], radius: 160, way: ccw), line([82.8, deck_z]), line([0, deck_z]))
+  }
+  shell_body = revolve(outer_half, axis: y)
+
+  // Innenraum für Motor und Elektronik, unten offen
+  sketch inner_half on xz {
+    half = path([0, 0], line([92 - wall, 0]), line([92 - wall, 4]), arc([84.6 - wall, deck_under], radius: 157, way: ccw), line([0, deck_under]))
+  }
+  inside_room = cut(inner_half, axis: y)
+
+  // why: schräge Verstärkung unter dem Rand der Deckplatte, dort drücken die Kugeln
+  sketch gusset_half on xz { half = polygon([[72, deck_under + 1], [85, deck_under + 1], [86, deck_under - 12], [84, deck_under - 12], [72, deck_under]]) }
+  deck_gusset = revolve(gusset_half, axis: y)
+
+  // Vier Säulen, an die der Boden geschraubt wird
+  sketch column_plan on xy(6) {
+    pillars = repeat(circle(d: 9), at: columns)
+    ribs = spin(turn(rect(18, 5, center: [87, 0]), 45 deg), count: 4)
+    outline = pillars + ribs
+  }
+  floor_columns = extrude(column_plan, deck_under - 5)
+
+  // Vier Pfosten, an denen der Motorhalter hängt
+  sketch post_plan on xy(11 + motor_len) { pads = repeat(circle(d: 9), at: posts_at) }
+  motor_posts = extrude(post_plan, deck_under - 10 - motor_len)
+  // why: kegeliger Fuß, damit die Deckplatte am Pfosten nicht einreißt
+  sketch post_foot_plan on xy(deck_under + 1) { feet = repeat(circle(d: 19), at: posts_at) }
+  post_feet = extrude(post_foot_plan, 6, down: true, draft: 38 deg)
+
+  // Ebene Fläche für den Drehknopf
+  sketch front_pad_plan on xz(82) { pad = circle(d: 36, center: [0, knob_z]) }
+  front_pad = extrude(front_pad_plan, 13)
+
+  // Ebene Fläche für die beiden Buchsen
+  sketch back_pad_plan on xz(-95) { pad = rect(60, back_z + 9.8, center: [0, (back_z + 22.2) / 2], corner: 4) }
+  back_pad = extrude(back_pad_plan, 13)
+
+  // Alles, was über die Außenform hinausragt, wieder abschneiden
+  sketch trim_half on xz {
+    half = path([0, 3], line([91, 3]), line([92, 4]), arc([84, deck_z - 1.2], radius: 160, way: ccw), line([82.8, deck_z]), line([0, deck_z]))
+  }
+  trim = cut(trim_half, axis: y, outside: true)
+
+  // Mulde, in der der Drehknopf sitzt
+  sketch front_recess_plan on xz(100) { dish = circle(d: 30, center: [0, knob_z]) }
+  front_recess = cut(front_recess_plan, depth: 15)
+  sketch encoder_plan on xz(100) { bore = circle(d: 7.3, center: [0, knob_z]) }
+  encoder_hole = cut(encoder_plan, depth: 20)
+
+  // Mulde hinten mit Strombuchse und Kamerabuchse
+  sketch back_recess_plan on xz(-85) { dish = rect(54, 26, center: [0, back_z], corner: 5) }
+  back_recess = cut(back_recess_plan, depth: 15)
+  // why: schräge Unterkante, damit die Mulde kopfüber ohne Stützen druckbar ist
+  sketch back_slope_plan on yz { wedge = polygon([[84.9, back_z - 12.9], [96, back_z - 12.9 - 11.1 * tan(32 deg)], [96, back_z - 10], [84.9, back_z - 10]]) }
+  back_slope = cut(back_slope_plan, depth: 46, both: true)
+  sketch jack_plan on xz(-80) {
+    power = circle(d: 11.3, center: [-16, back_z - 3.5])
+    camera = circle(d: camera_d, center: [16, back_z - 3.5])
+  }
+  jack_holes = cut(jack_plan, depth: 10)
+  frame back_face = place(origin: [0, 85, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch label_plan on back_face {
+    volt = text("12 V", height: 3.4, font: bold, at: [16, back_z + 6], align: center)
+    cam = text("KAMERA", height: 3.4, font: bold, at: [-14, back_z + 6], align: center)
+  }
+  labels = cut(label_plan, depth: 0.5)
+
+  // Durchgang für die Nabe des Tellers
+  sketch hub_plan on xy(deck_z) { bore = circle(d: 28) }
+  hub_opening = cut(hub_plan, depth: 6)
+
+  // why: 45-Grad-Rille, damit sie kopfüber ohne Stützen druckbar ist und die Kugeln führt
+  sketch race_half on xz {
+    groove = polygon([[72.2, deck_z], [74.4, deck_z - 2.2], [75.6, deck_z - 2.2], [77.8, deck_z], [77.8, deck_z + 1], [72.2, deck_z + 1]])
+  }
+  ball_race = cut(race_half, axis: y)
+
+  // Kernlöcher: die M3-Schrauben schneiden sich ihr Gewinde selbst
+  sketch floor_pilots on xy(6) { bores = repeat(circle(d: pilot_d), at: columns) }
+  floor_screw_holes = cut(floor_pilots, depth: 24, both: true)
+  sketch post_pilots on xy(11 + motor_len) { bores = repeat(circle(d: pilot_d), at: posts_at) }
+  post_screw_holes = cut(post_pilots, depth: 20, both: true)
+
+  // Gedruckt wird kopfüber, die Deckfläche liegt auf dem Druckbett
+  frame print_bed = place(origin: [0, 0, deck_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

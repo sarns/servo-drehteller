@@ -1,0 +1,20 @@
+partdown 2
+part "Motorwelle" {
+  material "1018 steel"
+  color "#cfd3d6"
+  bought
+  designation ""
+  mass 25 g
+
+  param motor_len: length = 40 in 20..60 "Motorlänge"
+  param shaft_len: length = 24 in 20..30 "Wellenlänge"
+  param shaft_d: length = 5 in 4..8 "Wellendurchmesser"
+  param shaft_flat: length = 4.5 in 3..8 "Welle über die Abflachung"
+
+  // why: eigenes Teil, weil sich nur die Welle mit dem Teller dreht
+  sketch shaft_plan on xy(motor_len + 0.5) { rod = circle(d: shaft_d) }
+  shaft = extrude(shaft_plan, shaft_len - 0.5)
+  sketch flat_plan on xy(motor_len + shaft_len) { side = rect(shaft_d, shaft_d * 2, center: [shaft_flat, 0]) }
+  shaft_flat_cut = cut(flat_plan, depth: shaft_len - 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

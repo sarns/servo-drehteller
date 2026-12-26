@@ -1,0 +1,36 @@
+partdown 2
+part "Drehknopf" {
+  material "PETG"
+  color "#e0653a"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PLA"
+  or made by turn, material "6061-T6"
+
+  param knob_d: length = 24 in 18..27 "Knopfdurchmesser"
+  param shaft_d: length = 6 in 4..7 "Achse des Drehgebers"
+
+  // Knopf mit feinen Griffrillen
+  sketch plan on xy {
+    disc = circle(d: knob_d)
+    flutes = spin(circle(d: 2, center: [knob_d / 2 + 0.5, 0]), count: 24)
+    outline = disc - flutes
+  }
+  grip = extrude(plan, 18.5)
+  front_edge = chamfer(edges(grip.top), 1)
+  // Platz für die Mutter des Drehgebers
+  sketch nut_plan on grip.bottom { room = circle(d: 14) }
+  nut_room = cut(nut_plan, depth: 4)
+  // D-förmige Bohrung für die Achse
+  sketch shaft_plan on xy {
+    round_part = circle(d: shaft_d + 0.2)
+    flat_side = rect(6, 12, center: [4.6, 0])
+    outline = round_part - flat_side
+  }
+  shaft_bore = cut(shaft_plan, depth: 13, from: -16.3)
+  // Zeigerstrich
+  sketch line_plan on grip.top { mark = slot(from: [0, 6], to: [0, 9.5], width: 1.4) }
+  pointer = cut(line_plan, depth: 0.5)
+
+  frame print_bed = place(grip.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

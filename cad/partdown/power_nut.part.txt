@@ -1,0 +1,11 @@
+partdown 2
+part "Mutter der Strombuchse" {
+  material "1018 steel"
+  color "#b9bec1"
+  bought
+  designation ""
+  // Sitzt innen an der Wand
+  sketch nut_plan on xy(-3) { nut = ngon(6, across: 14) - circle(d: 11) }
+  nut = extrude(nut_plan, 2.5, down: true)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

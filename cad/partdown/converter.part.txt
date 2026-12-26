@@ -1,0 +1,15 @@
+partdown 2
+part "Spannungswandler 5 V" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#5b6f8f"
+  bought
+  designation "Mini-Step-Down MP1584, 12 V auf 5 V"
+  sketch plan on xy(1) { board = rect(22, 17) }
+  pcb = extrude(plan, 1.6)
+  sketch tape_plan on xy { pad = rect(16, 12) }
+  tape = extrude(tape_plan, 1.1)
+  sketch coil_plan on pcb.top { coil = rect(7, 7, center: [3, 0], corner: 1) }
+  coil = extrude(coil_plan, 3)
+  color coil "#5a5d60"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

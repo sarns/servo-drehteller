@@ -1,0 +1,59 @@
+partdown 2
+part "Boden" {
+  // why: PETG statt PLA, weil der warme Motor 1 mm darüber steht
+  material "PETG"
+  color "#7d8987"
+  made by print(walls: 4, infill: 50)
+  or made by print(walls: 3, infill: 15), material "PLA", warning "PLA wird ab etwa 55 °C weich, der Motor kann es verformen"
+  or made by laser, material "Birch plywood" (density: 0.00068 g/mm3)
+
+  let diag = 78 * cos(45 deg)
+  // Runde Bodenplatte, sitzt bündig im Gehäuse
+  sketch plan on xy(3) { disc = circle(r: 88.5) }
+  plate = extrude(plan, 3)
+
+  // Vier Ecken, in denen die Lochrasterplatine 50 x 70 liegt
+  sketch corner_plan on plate.top {
+    frame_area = rect(53.4, 73.4, center: [-50.5, 0])
+    cross_a = rect(34, 80, center: [-50.5, 0])
+    cross_b = rect(60, 54, center: [-50.5, 0])
+    outline = frame_area - cross_a - cross_b
+  }
+  board_corners = extrude(corner_plan, 6)
+  sketch seat_plan on xy(12) { board = rect(50.6, 70.6, center: [-50.5, 0]) }
+  board_seat = cut(seat_plan, depth: 2)
+
+  // Schlitze für zwei Kabelbinder über die Platine
+  sketch tie_plan on plate.top {
+    outline = repeat(rect(2, 4.2), at: [[-79, 31], [-79, -31], [-22.2, 31], [-22.2, -31]])
+  }
+  tie_slots = cut(tie_plan)
+
+  // Lüftung unter dem Motor, länger als der Motor, damit seitlich Luft nachströmt
+  sketch vent_plan on plate.top { slots = repeat(slot(from: [0, -32], to: [0, 32], width: 3), at: row(from: [-14, 0], to: [14, 0], count: 5)) }
+  vents = cut(vent_plan)
+
+  // Wiege und Schlitze für den Sicherungshalter, gleich neben der Strombuchse
+  sketch cradle_plan on plate.top { cheeks = repeat(rect(26, 2), at: [[0, 50.2], [0, 65.8]]) }
+  fuse_cradle = extrude(cradle_plan, 5)
+  sketch fuse_tie_plan on plate.top { outline = repeat(rect(4.2, 2), at: [[0, 47.8], [0, 68.2]]) }
+  fuse_tie_slots = cut(fuse_tie_plan)
+
+  // Vier versenkte Schrauben von unten
+  screws = hole(plate.bottom, at: [[diag, diag], [-diag, diag], [-diag, -diag], [diag, -diag]], d: 3.4, countersink_d: 6.4)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.bottom)
+  // why: je ein Fuß links und rechts neben jeder Säule, sonst gibt der Boden unter Last nach
+  // why: so weit außen wie möglich, damit das Gerät schwerer kippt
+  let foot_r = 82
+  let near_a = 36.5 deg
+  let near_b = 53.5 deg
+  frame feet_a = spin(place(origin: [foot_r * cos(near_a), foot_r * sin(near_a), 3], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame feet_b = spin(place(origin: [foot_r * cos(near_b), foot_r * sin(near_b), 3], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame feet_c = spin(place(origin: [foot_r, 0, 3], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame fuse = place(origin: [0, 58, 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [-50.5, 0, 10], z: [0, 0, 1], x: [1, 0, 0])
+  frame converter = place(origin: [54, 8, 6], z: [0, 0, 1], x: [0, 1, 0])
+}

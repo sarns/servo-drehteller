@@ -1,0 +1,20 @@
+partdown 2
+part "ESP32 DevKit" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#5b6470"
+  bought
+  designation "ESP32 DevKit (WROOM-32), 30 Pins"
+  sketch header_plan on xy { strips = rect(2.5, 38, center: [-12.7, 0]) + rect(2.5, 38, center: [12.7, 0]) }
+  headers = extrude(header_plan, 8.6)
+  sketch pcb_plan on xy(8.5) { board = rect(28, 51, corner: 2) }
+  pcb = extrude(pcb_plan, 1.6)
+  sketch module_plan on pcb.top { can = rect(16, 18, center: [0, 12]) }
+  module = extrude(module_plan, 3)
+  color module "#c4c8ca"
+  sketch usb_plan on pcb.top { plug = rect(8, 6, center: [0, -23.5]) }
+  usb = extrude(usb_plan, 2.6)
+  color usb "#c4c8ca"
+  sketch buttons_plan on pcb.top { keys = repeat(rect(3.5, 3.5), at: [[-9, -21], [9, -21]]) }
+  buttons = extrude(buttons_plan, 1.8)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

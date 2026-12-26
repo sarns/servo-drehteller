@@ -1,0 +1,61 @@
+{
+ "title": "Gehäuse 10 kg",
+ "format": "2.127",
+ "target": 2,
+ "maxDeflection_mm": 1,
+ "body": "body",
+ "dependsOn": [
+  "floor",
+  "platter"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dhkyetd2166136261:05dw5,2exv5,2hyzw,6q8um,85jp9,8fuu8 d4705 gxozi 0.0924 282000 0 0 0 7.5,991gl,cie9w,czyni,et3h2,h9ag5,ia8bz,k22pa,lslme,modrc,nvdmf,nzzpq,txjde,wvm2j,xl76m,xp1eo,y2u18,y7hi0,zs2za tzpbd ncfea 0.236 799000 0 0 0 65",
+  "touchedWhenRun": [1,1,1,1,1],
+  "ranOn": "dhkyetd2166136261z 805432522 3856524498 [0,0,1] 4130322659 32"
+ },
+ "partBox": [
+  [-92.2,-92.2,3],
+  [92.18,92.16,64.06]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "clamps": [
+  {
+   "name": "Säule 1",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [50.65,50.65,6] to [64.73,64.73,6] 0t7z-seke-47-dsu3-qnm5-@jxwr"
+   ]
+  },
+  {
+   "name": "Säule 2",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [-64.73,50.65,6] to [-50.65,64.73,6] 0t7z-bkrc-47-96y2-polm-@jxwr"
+   ]
+  },
+  {
+   "name": "Säule 3",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [-64.73,-64.73,6] to [-50.65,-50.65,6] 0t7z-lbb2-47-dsu3-qnm5-@jxwr"
+   ]
+  },
+  {
+   "name": "Säule 4",
+   "faces": [
+    "floor_columns flat [0,0,-1] from [50.65,-64.73,6] to [64.73,-50.65,6] 0t7z-em1k-47-96y2-polm-@jxwr"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Aufstützen",
+   "faces": [
+    "ball_race flat [0,0,1] from [-75.6,-75.6,61.86] to [75.6,75.6,61.86] 0t7z-lpm3-2-@wpqt"
+   ],
+   "spot": [0,-75,61.86],
+   "newtons": [0,0,-98.0665]
+  }
+ ]
+}

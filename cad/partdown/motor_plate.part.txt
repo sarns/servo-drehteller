@@ -1,0 +1,29 @@
+partdown 2
+part "Motorhalter" {
+  material "PETG"
+  color "#8f9a97"
+  made by print(walls: 4, infill: 40)
+  or made by laser, material "6061-T6"
+
+  param motor_len: length = 40 in 34..60 "Motorlänge"
+  param hole_pitch: length = 31 in 15..36 "Lochabstand am Motor"
+  param pilot_d: length = 22 in 10..26 "Zentrierbund am Motor"
+  let z0 = 7 + motor_len
+
+  // why: eigenes Teil, damit für einen anderen Motor nur diese Scheibe neu gedruckt wird
+  sketch plan on xy(z0) { disc = circle(d: 74) }
+  plate = extrude(plan, 4)
+  // Loch für den Zentrierbund des Motors
+  sketch collar_plan on plate.top { bore = circle(d: pilot_d + 0.6) }
+  collar_hole = cut(collar_plan)
+  // Vier Löcher für die Motorschrauben
+  motor_holes = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [hole_pitch, hole_pitch]), d: 3.4)
+  // Vier Löcher zu den Pfosten im Gehäuse, etwas größer zum Ausrichten
+  mount_holes = hole(plate.bottom, at: ring(center: [0, 0], d: 62, count: 4), d: 3.8)
+  edge_soft = chamfer(edges(plate.bottom, plate.sides), 0.6)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_screws = axis(motor_holes, at: plate.top)
+  frame mount_screws = axis(mount_holes, at: plate.bottom)
+}

@@ -1,0 +1,630 @@
+{
+ "title": "Build it",
+ "about": "Drucken, verdrahten und zusammenbauen",
+ "show": "build",
+ "format": "2.127",
+ "buy": [
+  {
+   "name": "PETG-Filament",
+   "note": "Für alle Teile, zusammen etwa {body.grams + floor.grams + platter.grams + cage.grams + knob.grams + motor_plate.grams as mass}, Farben nach Wunsch. Kein PLA: Es wird am warmen Motor weich."
+  },
+  {
+   "name": "Steckernetzteil 12 V, 2 bis 3 A",
+   "note": "Kurzschlussfest, mit CE-Zeichen. Hohlstecker 5,5 × 2,1 mm, Plus innen. Kein stärkeres nehmen.",
+   "count": 1
+  },
+  {
+   "name": "Klinkenkabel 3,5 mm auf 2,5 mm, stereo",
+   "note": "Zwei Stecker, 3-polig, 1:1 verbunden. 2,5 mm passt in die Olympus E-M1 Mark II.",
+   "count": 1
+  },
+  {
+   "name": "Buchsenleiste 15-polig, 2,54 mm",
+   "note": "Für den ESP32",
+   "count": 2
+  },
+  {
+   "name": "Buchsenleiste 8-polig, 2,54 mm",
+   "note": "Für den Motortreiber",
+   "count": 2
+  },
+  {
+   "name": "Steckkabel mit Buchse, 20 cm",
+   "note": "Für den Drehgeber",
+   "count": 5
+  },
+  {
+   "name": "Litze 0,5 mm² und 0,14 mm²",
+   "note": "Je 2 m: dick für 12 V, dünn für Signale"
+  },
+  {
+   "name": "Schrumpfschlauch, Lötzinn"
+  },
+  {
+   "name": "Kabelbinder, 2,5 mm breit",
+   "count": 3
+  },
+  {
+   "name": "Doppelseitiges Schaumklebeband, 1 mm",
+   "note": "Ein kleines Stück"
+  },
+  {
+   "name": "USB-Datenkabel für den ESP32",
+   "count": 1
+  },
+  {
+   "name": "Ersatzsicherung 5 × 20 mm, 2 A flink",
+   "count": 2
+  }
+ ],
+ "tools": [
+  "Messschieber",
+  "Innensechskant 2,5 mm und 2 mm",
+  "Schlüssel 10 mm und 14 mm oder eine Zange",
+  "Lötkolben",
+  "Multimeter",
+  "Seitenschneider und Abisolierzange"
+ ],
+ "before": [
+  {
+   "title": "Miss zuerst deinen Motor nach",
+   "note": "Das Modell rechnet mit:\nGehäuse {motor.motor_len as length} lang, Welle {motor_shaft.shaft_len as length} lang und {motor.shaft_d as length:1} dick, über die Abflachung {motor_shaft.shaft_flat as length:1}.\nLochabstand {motor.hole_pitch as length}.\nWeicht etwas ab, ändere die Maße vor dem Drucken.\nSchreib dir auch den Nennstrom vom Etikett auf, zum Beispiel 1,5 A je Phase. Du brauchst ihn beim Einstellen."
+  },
+  {
+   "title": "Prüfe den Anschluss deiner Kamera",
+   "note": "Die Olympus E-M1 Mark II hat dafür eine 2,5-mm-Buchse.\nSteck das Klinkenkabel ein und verbinde am freien Stecker kurz Schaft und Ring: Sie soll fokussieren.\nNimm die Spitze dazu: Sie soll auslösen. Klappt das nicht, ist das Kabel anders belegt."
+  },
+  {
+   "title": "Prüfe die Aufdrucke deiner Module",
+   "note": "Die Schaltung hier ist geplant, aber noch nicht getestet.\nWeicht ein Aufdruck oder Datenblatt ab, gilt das Modul, nicht diese Anleitung.\nMiss vor dem ersten Einschalten auf Kurzschluss zwischen Plus und GND."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Bestücke die Lochrasterplatine",
+   "note": "Löte die Buchsenleisten für ESP32 und Treiber ein. Die Module bleiben noch draußen.\nLöte die zwei Optokoppler und den Kondensator daneben.\nKondensator: Plus an VM, Minus (Streifen) an GND, direkt am Treiber.\nDiode an den Rand: Der helle Ring zeigt zu VM.",
+   "moves": [
+    {
+     "on": "board",
+     "up": "+z"
+    },
+    {
+     "add": "diode",
+     "on": "board",
+     "from": "+z"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "diode"
+    ],
+    "on": "board",
+    "trim": true
+   }
+  },
+  {
+   "title": "Verbinde ESP32 und Treiber",
+   "note": "Auf der Unterseite, nach Aufdruck:\nGPIO 26 an STEP\nGPIO 25 an DIR\nGPIO 27 an EN\n3V3 an VIO, MS1 und MS2\nAlle GND miteinander.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Verdrahte die zwei Optokoppler",
+   "note": "Pin 1 ist am Punkt.\nAuslöser: GPIO 18 über 220 Ω an Pin 1.\nFokus: GPIO 19 über 220 Ω an Pin 1.\nBeide Pin 2 an GND.\nPin 3 und 4 bleiben frei. Sie gehen später nur zur Kamera.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Befestige Platine, Wandler und Sicherung",
+   "note": "Lege die Platine in die vier Ecken, die freie Schmalseite mit dem Kondensator nach vorn.\nZieh je einen Kabelbinder durch die Schlitze.\nKlebe den Spannungswandler mit Schaumklebeband auf.\nLege den Sicherungshalter in die Wiege, ein Kabelbinder hält ihn. Sicherung 2 A einsetzen.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "converter",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "fuse_holder",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Schraube den Motor an den Halter",
+   "note": "Vier Schrauben M3 × {motor_screws.length / 1 mm:0}.\nDie abgeschrägte Kante des Halters zeigt zum Motor.\nDie Welle gehört schon zum Motor.",
+   "moves": [
+    {
+     "add": "motor_shaft",
+     "on": "motor",
+     "from": "+z"
+    },
+    {
+     "add": "motor_plate",
+     "on": "motor",
+     "from": "+z"
+    },
+    {
+     "add": "motor_screws",
+     "on": "motor_plate",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Setze Buchsen und Drehgeber ein",
+   "note": "Löte vorher an beide Buchsen etwa 25 cm Litze.\nStrombuchse von außen, Mutter innen über die Kabel.\nKamerabuchse und Drehgeber von innen, Muttern außen.\nDie Stifte des Drehgebers zeigen zur offenen Seite.",
+   "moves": [
+    {
+     "add": "encoder_axle",
+     "on": "encoder",
+     "from": "-y"
+    },
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "power_jack",
+     "on": "body",
+     "from": "+y"
+    },
+    {
+     "add": "power_nut",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      -14,
+      0
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "trigger_jack",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      -8,
+      0
+     ]
+    },
+    {
+     "add": "trigger_nut",
+     "on": "body",
+     "from": "+y",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "encoder",
+     "on": "body",
+     "from": "-z",
+     "slide": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "add": "encoder_nut",
+     "on": "body",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Schraube den Motor ins Gehäuse",
+   "note": "Der Motorstecker zeigt zu den Buchsen.\nVier Schrauben M3 × {mount_screws.length / 1 mm:0} erst locker eindrehen.\nWelle in der Öffnung mitteln, dann handfest anziehen. Sie schneiden ihr Gewinde selbst.",
+   "moves": [
+    {
+     "add": "motor",
+     "on": "body",
+     "from": "-z"
+    },
+    {
+     "add": "mount_screws",
+     "on": "motor_plate",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Schließe 12 Volt mit Sicherung an",
+   "note": "Netzteil bleibt gezogen. Nimm nur die dicke Litze (0,5 mm²).\nMittelstift der Strombuchse ist Plus: kurz zum Sicherungshalter, von dort zur Diode, Seite ohne Ring.\nVon der Ringseite an VM und an IN+ des Wandlers.\nOUT+ an VIN des ESP32, alle Minus an GND.\nSchrumpfschlauch über jede offene Lötstelle, zuerst an der Buchse.",
+   "wires": [
+    {
+     "color": [
+      "red"
+     ],
+     "d": 1.8,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "power_jack",
+      0,
+      0,
+      -14
+     ],
+     "to": [
+      "fuse_holder",
+      22.5,
+      0,
+      0
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": 1.8,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "fuse_holder",
+      -22.5,
+      0,
+      0
+     ],
+     "to": [
+      "board",
+      23.5,
+      -32,
+      1.6
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": 1.8,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "power_jack",
+      -3,
+      0,
+      -14
+     ],
+     "to": [
+      "board",
+      19.5,
+      -33,
+      1.6
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.4,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "board",
+       8,
+       -33,
+       1.6
+      ],
+      [
+       "board",
+       12,
+       -33,
+       1.6
+      ]
+     ],
+     "to": [
+      [
+       "converter",
+       -10,
+       -6,
+       2.6
+      ],
+      [
+       "converter",
+       -10,
+       6,
+       2.6
+      ]
+     ]
+    },
+    {
+     "color": [
+      "orange",
+      "black"
+     ],
+     "d": 1.4,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "converter",
+       10,
+       -6,
+       2.6
+      ],
+      [
+       "converter",
+       10,
+       6,
+       2.6
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       0,
+       -33,
+       1.6
+      ],
+      [
+       "board",
+       4,
+       -33,
+       1.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stelle den Wandler auf 5 Volt",
+   "note": "ESP32 und Treiber sind noch nicht eingesteckt.\nNetzteil an. Miss an OUT+ und OUT−.\nDreh am kleinen Poti, bis 5,0 V anliegen.\nNetzteil wieder ziehen.",
+   "show": [
+    "converter"
+   ]
+  },
+  {
+   "title": "Stecke ESP32 und Treiber ein",
+   "note": "Netzteil gezogen.\nUSB-Buchse des ESP32 nach vorn.\nTreiber nach Aufdruck: EN an EN, VM an 12 V. Falsch herum geht er kaputt.",
+   "moves": [
+    {
+     "add": "esp32",
+     "on": "board",
+     "from": "+z"
+    },
+    {
+     "add": "driver",
+     "on": "board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Schließe Motor, Drehgeber und Kamera an",
+   "note": "Motor: je ein Spulenpaar an 1A/1B und 2A/2B. Ein Paar erkennst du am Durchgang.\nDrehgeber: CLK an 32, DT an 33, SW an 14, + an 3V3, GND.\nKamera: Spitze an Pin 4 des Auslösers, Ring an Pin 4 des Fokus, Schaft an beide Pin 3.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "green",
+      "red",
+      "blue"
+     ],
+     "d": 1.3,
+     "ends": [
+      "plug",
+      "solder"
+     ],
+     "from": [
+      [
+       "motor",
+       -4,
+       26.2,
+       5
+      ],
+      [
+       "motor",
+       4,
+       26.2,
+       5
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       12,
+       31,
+       1.6
+      ],
+      [
+       "board",
+       22,
+       31,
+       1.6
+      ]
+     ]
+    },
+    {
+     "color": [
+      "yellow",
+      "white",
+      "blue",
+      "red",
+      "black"
+     ],
+     "d": 1.2,
+     "ends": [
+      "plug",
+      "solder"
+     ],
+     "from": [
+      [
+       "encoder",
+       -5,
+       -13,
+       -14.1
+      ],
+      [
+       "encoder",
+       5,
+       -13,
+       -14.1
+      ]
+     ],
+     "to": [
+      [
+       "board",
+       -20,
+       -31,
+       1.6
+      ],
+      [
+       "board",
+       -8,
+       -31,
+       1.6
+      ]
+     ]
+    },
+    {
+     "color": [
+      "yellow",
+      "white",
+      "black"
+     ],
+     "d": 1.2,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "trigger_jack",
+      0,
+      0,
+      -17
+     ],
+     "to": [
+      [
+       "board",
+       0,
+       31,
+       1.6
+      ],
+      [
+       "board",
+       7,
+       31,
+       1.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Programm: kommt später",
+   "note": "Es ist noch nicht Teil dieser Anleitung. Lass es dir von Claude geben, wenn die Hardware steht.\nZum Aufspielen: Netzteil gezogen, nur USB. Danach USB abziehen. Nie USB und 12 V zugleich.\nSpäter kommst du nur bei offenem Boden an USB.",
+   "show": [
+    "esp32"
+   ]
+  },
+  {
+   "title": "Stelle den Motorstrom ein",
+   "note": "Höchstens die Hälfte vom Nennstrom auf dem Etikett, nie über 0,7 A. Nicht lesbar: 0,3 A.\n12 V an. Miss zwischen Treiber-Poti und GND. Welche Spannung zu welchem Strom gehört, steht im Datenblatt deines Moduls. Bei üblichen Modulen sind 1,0 V etwa 0,7 A und 0,43 V etwa 0,3 A.\nMotorkabel nie unter Strom abziehen.",
+   "show": [
+    "driver"
+   ]
+  },
+  {
+   "title": "Schließe den Boden",
+   "note": "Netzteil gezogen. Kabel weg von Motor und Säulen legen.\nDer Kondensator zeigt zum Drehgeber, die Platine liegt seitlich.\nVier Senkschrauben M3 × {floor_screws.length / 1 mm:0}, handfest.\nDann die zwölf Füße ganz außen aufkleben: je zwei neben jede Schraube, je einen in die vier Lücken.",
+   "moves": [
+    {
+     "add": "floor",
+     "on": "body",
+     "from": "-z"
+    },
+    {
+     "add": "floor_screws",
+     "on": "floor",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "feet",
+      "more_feet",
+      "side_feet"
+     ],
+     "on": "floor",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Stecke den Drehknopf auf",
+   "note": "Abflachung der Achse und der Bohrung ausrichten.\nEr muss sich noch hineindrücken lassen: Das ist der Startknopf.",
+   "moves": [
+    {
+     "add": "knob",
+     "on": "encoder_axle",
+     "from": "-y",
+     "by": "press",
+     "with": "hand",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Drück die Kugeln in den Käfig",
+   "note": "Engere Öffnung nach unten, auf eine harte Fläche legen.\nJede Kugel von oben eindrücken, bis sie einrastet. Sie muss sich leicht drehen lassen.\nDann den Käfig mit allen Kugeln auf die Rille legen. Ohne Fett, sonst sammelt sich Staub.\nHält eine Kugel nicht, druck den Käfig neu: Lose Kugeln sind für kleine Kinder gefährlich.",
+   "moves": [
+    {
+     "add": "balls",
+     "on": "cage",
+     "from": "+z",
+     "by": "snap"
+    },
+    {
+     "add": "cage",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Setze den Drehteller auf",
+   "note": "Flache Seite der Welle suchen und den Teller ohne Kraft aufschieben.\nEr liegt nur auf, zum Abheben einfach hochziehen.\nStell Objekte mittig: Ihr Schwerpunkt muss innerhalb von 75 mm um die Mitte liegen, sonst kann der Teller kippen.",
+   "moves": [
+    {
+     "add": "platter",
+     "on": "motor_shaft",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Mach den Wärmetest",
+   "note": "Auslösekabel zuerst in die Kamera, dann 12 V an.\nLass den Teller 30 Minuten langsam drehen und bleib dabei.\nNetzteil ziehen, Teller abheben, Boden öffnen und den Motor anfassen: Er darf nur handwarm sein.\nIst er wärmer, stell den Strom niedriger und teste noch einmal."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Schottky-Diode" {
+  material "ABS"
+  color "#5c5f63"
+  bought
+  designation "Schottky-Diode SB540 oder 1N5822, mindestens 3 A und 40 V"
+  // Sperrt, falls ein Netzteil mit vertauschten Polen eingesteckt wird
+  sketch can_plan on yz(-4.75) { can = circle(d: 5.3, center: [0, 2.75]) }
+  can = extrude(can_plan, 9.5)
+  // Der helle Ring zeigt zum Treiber
+  sketch band_plan on yz(-3.6) { band = circle(d: 5.4, center: [0, 2.75]) }
+  band = extrude(band_plan, 1.4)
+  color band.sides "#d5d8da"
+  legs = tube(along: [[-7, 0, 0], [-7, 0, 2.75], [7, 0, 2.75], [7, 0, 0]], d: 1.2, bend: 1)
+  color legs.sides "#c4c8ca"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

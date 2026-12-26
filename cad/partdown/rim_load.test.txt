@@ -1,0 +1,55 @@
+{
+ "title": "2 kg am Rand",
+ "format": "2.127",
+ "target": 3,
+ "maxDeflection_mm": 1,
+ "body": "platter",
+ "dependsOn": [
+  "cage",
+  "balls",
+  "motor_shaft"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d6i0zoj2166136261:05dw5,2exv5,2hyzw,6q8um,85jp9,8fuu8,991gl,cie9w,czyni,et3h2,h9ag5,ia8bz,k22pa,lslme,modrc,nvdmf im43n onm7a 0.0269 10600 75 0 0 65.5,nzzpq,qnuvs,txjde,wvm2j,xl76m,xp1eo wthc4 nrjw2 0.00978 90300 0 0 0 65.8,y2u18,y7hi0 otk51 my2zl 0.025 586 0 0 0 59.3",
+  "touchedWhenRun": [0,1,0],
+  "ranOn": "d6i0zoj2166136261z 1693841432 293523046 [0,0,1] 403925662 1"
+ },
+ "partBox": [
+  [-100,-100,55],
+  [100,100,75]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600000,
+ "clamps": [
+  {
+   "name": "Nabe",
+   "faces": [
+    "disc flat [0,0,-1] from [-11,-11,55] to [11,11,55] 0t7z-m3x4-72-es3i-@cekk"
+   ]
+  },
+  {
+   "name": "Kugeln",
+   "faces": [
+    "disc flat [0,0,-1] from [-82,-82,68.5] to [82,82,68.5] 0t7z-bt4j-76-c1ut-@q7gl"
+   ],
+   "rests": true,
+   "between": {
+    "x": [71,79],
+    "y": [-24,24]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Objekt",
+   "faces": [
+    "disc flat [0,0,1] from [-100,-100,75] to [100,100,75] 0t7z-lpm3-78-@kg1e"
+   ],
+   "spot": [94,3,75],
+   "newtons": [0,0,-19.6133]
+  }
+ ]
+}

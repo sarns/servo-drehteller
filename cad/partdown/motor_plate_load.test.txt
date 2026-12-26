@@ -1,0 +1,71 @@
+{
+ "title": "Motorhalter warm",
+ "format": "2.127",
+ "target": 3,
+ "maxDeflection_mm": 0.3,
+ "body": "motor_plate",
+ "dependsOn": [
+  "motor",
+  "body"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dhkyetd2166136261:05dw5,2exv5 s29yc xmtyn 0.255 84000 0 0 2.5 28,2hyzw,6q8um,85jp9,8fuu8,991gl,cie9w,czyni,et3h2,h9ag5,ia8bz,k22pa,lslme,modrc,nvdmf,nzzpq,qnuvs rb3at ga9fg 0.331 2080000 0 0 0 33.5,txjde,wvm2j,xl76m,xp1eo,y7hi0,zs2za",
+  "touchedWhenRun": [1,1,1,1,1],
+  "ranOn": "d6i0zoj2166136261z 1633493013 2297971244 [0,0,1] 4038709726 1"
+ },
+ "partBox": [
+  [-37,-37,47],
+  [37,37,51]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600000,
+ "allowances": [
+  {
+   "name": "bei etwa 60 °C",
+   "strength": 0.5,
+   "stiffness": 0.5
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Pfosten 1",
+   "faces": [
+    "mount_holes hole [0,0,1] from [29.1,-1.9,47] to [32.9,1.9,51] 0t7z-b7ig-314-0f61-4liw-@qaci"
+   ]
+  },
+  {
+   "name": "Pfosten 2",
+   "faces": [
+    "mount_holes hole [0,0,1] from [-1.9,29.1,47] to [1.9,32.9,51] 0t7z-ja68-314-wdwh-r4o8-@l79n"
+   ]
+  },
+  {
+   "name": "Pfosten 3",
+   "faces": [
+    "mount_holes hole [0,0,1] from [-32.9,-1.9,47] to [-29.1,1.9,51] 0t7z-nbtd-314-0f61-4liw-@aiec"
+   ]
+  },
+  {
+   "name": "Pfosten 4",
+   "faces": [
+    "mount_holes hole [0,0,1] from [-1.9,-32.9,47] to [1.9,-29.1,51] 0t7z-r8c9-314-wdwh-r4o8-@3bcp"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motor",
+   "faces": [
+    "motor_holes hole [0,0,-1] from [13.8,13.8,47] to [17.2,17.2,51] 0t7z-seke-314-0d1i-rj00-@v9wz",
+    "motor_holes hole [0,0,-1] from [-17.2,13.8,47] to [-13.8,17.2,51] 0t7z-bkrc-314-6j7v-ueov-@sxf0",
+    "motor_holes hole [0,0,-1] from [-17.2,-17.2,47] to [-13.8,-13.8,51] 0t7z-lbb2-314-0d1i-rj00-@n816",
+    "motor_holes hole [0,0,-1] from [13.8,-17.2,47] to [17.2,-13.8,51] 0t7z-em1k-314-ueov-6j7v-@od6p"
+   ],
+   "newtons": [0,0,-2.941995],
+   "torque_Nmm": [0,0,450]
+  }
+ ]
+}

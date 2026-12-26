@@ -1,0 +1,15 @@
+partdown 2
+part "Strombuchse 5,5 x 2,1" {
+  material "ABS"
+  color "#606468"
+  bought
+  designation "DC-Einbaubuchse 5,5 x 2,1 mm, Gewinde M11"
+  // Null liegt außen auf der Wand, nach +Z zeigt es nach außen
+  sketch rim_plan on xy { disc = circle(d: 14) }
+  rim = extrude(rim_plan, 2)
+  sketch barrel_plan on xy { rod = circle(d: 11) }
+  barrel = extrude(barrel_plan, 14, down: true)
+  sketch socket_plan on rim.top { ringed = circle(d: 6) - circle(d: 2) }
+  socket = cut(socket_plan, depth: 9)
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

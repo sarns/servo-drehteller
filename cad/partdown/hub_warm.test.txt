@@ -1,0 +1,54 @@
+{
+ "title": "Nabe warm",
+ "format": "2.127",
+ "target": 3,
+ "maxDeflection_mm": 8,
+ "body": "platter",
+ "dependsOn": [
+  "motor_shaft"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d6i0zoj2166136261:05dw5,2exv5,2hyzw,6q8um,85jp9,8fuu8,991gl,cie9w,czyni,et3h2,h9ag5,ia8bz,k22pa,lslme,modrc,nvdmf,nzzpq,qnuvs,txjde,wvm2j,xl76m,xp1eo,y2u18,y7hi0 otk51 my2zl 0.025 586 0 0 0 59.3",
+  "touchedWhenRun": [1,1,0],
+  "ranOn": "d6i0zoj2166136261z 1693841432 2587909680 [0,0,1] 4231069797 1"
+ },
+ "partBox": [
+  [-100,-100,55],
+  [100,100,75]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "allowances": [
+  {
+   "name": "bei etwa 60 °C",
+   "strength": 0.5,
+   "stiffness": 0.5
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Welle rund",
+   "faces": [
+    "shaft_socket hole [0,0,-1] from [-2.6,-2.6,57] to [2.1,2.6,72] 0t7z-lpm3-251-@vxag"
+   ]
+  },
+  {
+   "name": "Welle flach",
+   "faces": [
+    "shaft_socket flat [-1,0,0] from [2.1,-1.53,57] to [2.1,1.53,72] 0t7z-lpm3-100-@wfb4"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Drehmoment",
+   "faces": [
+    "disc flat [0,0,1] from [-100,-100,75] to [100,100,75] 0t7z-lpm3-78-@kg1e"
+   ],
+   "torque_Nmm": [0,0,450]
+  }
+ ]
+}

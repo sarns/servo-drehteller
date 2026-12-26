@@ -1,0 +1,21 @@
+partdown 2
+part "Lochrasterplatine" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#5f8a6b"
+  bought
+  designation "Lochrasterplatine 50 x 70 mm, dazu 2 Optokoppler PC817, 2 x 220 Ohm, 1 x 100 µF/35 V"
+  sketch plan on xy { board = rect(50, 70) }
+  board = extrude(plan, 1.6)
+  // Zwei Optokoppler für Fokus und Auslöser der Kamera
+  sketch opto_plan on board.top { chips = repeat(rect(6.4, 4.6), at: [[15, 17], [15, 24]]) }
+  optos = extrude(opto_plan, 3.5)
+  color optos "#5a5d60"
+  // Pufferkondensator für den Motortreiber
+  sketch cap_plan on board.top { can = circle(d: 8, center: [15, -20]) }
+  can = extrude(cap_plan, 12)
+  color can "#6d7fa0"
+  frame bottom_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame esp = place(origin: [-9.5, 0, 1.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame diode = place(origin: [15, -28, 1.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame driver = place(origin: [15, 0, 1.6], z: [0, 0, 1], x: [1, 0, 0])
+}

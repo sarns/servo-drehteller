@@ -1,0 +1,78 @@
+partdown 2
+assembly "Foto-Drehteller" {
+  param platter_d: length = 200 in 190..210 "Tellerdurchmesser"
+  param motor_len: length = 40 in 34..60 "Motorlänge (ohne Welle)"
+  param shaft_len: length = 24 in 20..30 "Wellenlänge"
+  param shaft_d: length = 5 in 4..6 "Wellendurchmesser"
+  param shaft_flat: length = 4.5 in 3..6 "Welle über die Abflachung"
+  // rough: Maße eines üblichen NEMA 17 angenommen, am vorhandenen Motor nachmessen
+  let deck_z = 7 + motor_len + shaft_len - 6.943
+
+  use body = part("body.part", motor_len: motor_len, shaft_len: shaft_len)
+  use floor = part("floor.part")
+  use motor_plate = part("motor_plate.part", motor_len: motor_len)
+  use motor = part("motor.part", motor_len: motor_len, shaft_d: shaft_d)
+  use motor_shaft = part("motor_shaft.part", motor_len: motor_len, shaft_len: shaft_len, shaft_d: shaft_d, shaft_flat: shaft_flat)
+  use platter = part("platter.part", platter_d: platter_d, motor_len: motor_len, shaft_len: shaft_len, shaft_d: shaft_d, shaft_flat: shaft_flat)
+  use cage = part("cage.part")
+  use balls = part("ball.part", copies: 30)
+  use knob = part("knob.part")
+  use encoder = part("encoder.part")
+  use encoder_axle = part("encoder_axle.part")
+  use encoder_nut = part("encoder_nut.part")
+  use power_jack = part("power_jack.part")
+  use trigger_jack = part("trigger_jack.part")
+  use power_nut = part("power_nut.part")
+  use trigger_nut = part("trigger_nut.part")
+  use board = part("perfboard.part")
+  use esp32 = part("esp32.part")
+  use driver = part("driver.part")
+  use converter = part("converter.part")
+  use feet = part("foot.part", copies: 4)
+  use more_feet = part("foot.part", copies: 4)
+  use side_feet = part("foot.part", copies: 4)
+  use fuse_holder = part("fuse_holder.part")
+  use diode = part("diode.part")
+  use motor_screws = part("screw.part", length: 8, copies: 4)
+  use mount_screws = part("screw.part", length: 10, copies: 4)
+  use floor_screws = part("flat_screw.part", length: 10, copies: 4)
+
+  frame motor_at = place(origin: [0, 0, 7], z: [0, 0, 1], x: [1, 0, 0])
+  frame cage_at = place(origin: [0, 0, deck_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame encoder_at = place(origin: [0, -82, deck_z * 0.53], z: [0, -1, 0], x: [1, 0, 0])
+  frame power_at = place(origin: [-16, 85, max(deck_z * 0.4, 25.6) - 3.5], z: [0, 1, 0], x: [-1, 0, 0])
+  frame trigger_at = place(origin: [16, 85, max(deck_z * 0.4, 25.6) - 3.5], z: [0, 1, 0], x: [-1, 0, 0])
+  frame knob_at = place(origin: [0, -86.2, deck_z * 0.53], z: [0, -1, 0], x: [1, 0, 0])
+
+  joint floor_fix = fixed(body.o, floor.o, same_way: true)
+  joint plate_fix = fixed(body.o, motor_plate.o, same_way: true)
+  joint motor_fix = fixed(motor_at, motor.o, same_way: true)
+  joint turn = revolute(body.o, platter.o, same_way: true, limit: 0..360 deg, at: 0 deg)
+  joint shaft_turn = revolute(motor.o, motor_shaft.o, same_way: true, follows: turn, ratio: 1)
+  joint cage_turn = revolute(cage_at, cage.o, same_way: true, follows: turn, ratio: 0.5)
+  joint ball_seats = fixed(cage.seats, balls.c, same_way: true)
+  joint encoder_fix = fixed(encoder_at, encoder.wall_side, same_way: true)
+  joint knob_turn = revolute(knob_at, knob.o, same_way: true, limit: -180..180 deg, at: 0 deg)
+  joint axle_turn = revolute(encoder.wall_side, encoder_axle.wall_side, same_way: true, follows: knob_turn, ratio: 1)
+  joint encoder_nut_fix = fixed(encoder.wall_side, encoder_nut.wall_side, same_way: true)
+  joint power_nut_fix = fixed(power_jack.wall_side, power_nut.wall_side, same_way: true)
+  joint trigger_nut_fix = fixed(trigger_jack.wall_side, trigger_nut.wall_side, same_way: true)
+  joint power_fix = fixed(power_at, power_jack.wall_side, same_way: true)
+  joint trigger_fix = fixed(trigger_at, trigger_jack.wall_side, same_way: true)
+  joint board_fix = fixed(floor.board, board.bottom_side, same_way: true)
+  joint esp_fix = fixed(board.esp, esp32.foot, same_way: true)
+  joint driver_fix = fixed(board.driver, driver.foot, same_way: true)
+  joint converter_fix = fixed(floor.converter, converter.foot, same_way: true)
+  joint feet_fix = fixed(floor.feet_a, feet.stick)
+  joint more_feet_fix = fixed(floor.feet_b, more_feet.stick)
+  joint side_feet_fix = fixed(floor.feet_c, side_feet.stick)
+  joint fuse_fix = fixed(floor.fuse, fuse_holder.foot, same_way: true)
+  joint diode_fix = fixed(board.diode, diode.foot, same_way: true)
+  joint motor_screw_fix = fixed(motor_plate.motor_screws, motor_screws.seat)
+  joint mount_screw_fix = fixed(motor_plate.mount_screws, mount_screws.seat)
+  joint floor_screw_fix = fixed(floor.screw_seats, floor_screws.seat)
+
+  fit motor_threads = threaded(motor_screws, motor)
+  fit mount_threads = threaded(mount_screws, body)
+  fit floor_threads = threaded(floor_screws, body)
+}

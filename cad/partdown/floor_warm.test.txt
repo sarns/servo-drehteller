@@ -1,0 +1,202 @@
+{
+ "title": "Boden warm",
+ "format": "2.127",
+ "target": 3,
+ "maxDeflection_mm": 1,
+ "body": "floor",
+ "dependsOn": [
+  "body",
+  "feet",
+  "more_feet",
+  "side_feet"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "dhkyetd2166136261:05dw5,2exv5,2hyzw,6q8um,85jp9,991gl,cie9w dih26 3wuf0 0.00479 5180 82 0 0 1.5,czyni,et3h2,h9ag5,ia8bz,k22pa,lslme,modrc,nvdmf,nzzpq,qnuvs rb3at ga9fg 0.331 2080000 0 0 0 33.5,txjde,wvm2j,xl76m,xp1eo,y2u18,y7hi0,zs2za",
+  "touchedWhenRun": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  "ranOn": "d6i0zoj2166136261z 2851562318 522716213 [0,0,1] 375630488 1"
+ },
+ "partBox": [
+  [-88.5,-88.5,3],
+  [88.5,88.5,12]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600000,
+ "allowances": [
+  {
+   "name": "bei etwa 60 °C",
+   "strength": 0.5,
+   "stiffness": 0.5
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Fuß 1",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [77,87],
+    "y": [-5,5]
+   }
+  },
+  {
+   "name": "Fuß 2",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [60.9,70.9],
+    "y": [43.8,53.8]
+   }
+  },
+  {
+   "name": "Fuß 3",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [43.8,53.8],
+    "y": [60.9,70.9]
+   }
+  },
+  {
+   "name": "Fuß 4",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-5,5],
+    "y": [77,87]
+   }
+  },
+  {
+   "name": "Fuß 5",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-53.8,-43.8],
+    "y": [60.9,70.9]
+   }
+  },
+  {
+   "name": "Fuß 6",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-70.9,-60.9],
+    "y": [43.8,53.8]
+   }
+  },
+  {
+   "name": "Fuß 7",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-87,-77],
+    "y": [-5,5]
+   }
+  },
+  {
+   "name": "Fuß 8",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-70.9,-60.9],
+    "y": [-53.8,-43.8]
+   }
+  },
+  {
+   "name": "Fuß 9",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-53.8,-43.8],
+    "y": [-70.9,-60.9]
+   }
+  },
+  {
+   "name": "Fuß 10",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-5,5],
+    "y": [-87,-77]
+   }
+  },
+  {
+   "name": "Fuß 11",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [43.8,53.8],
+    "y": [-70.9,-60.9]
+   }
+  },
+  {
+   "name": "Fuß 12",
+   "faces": [
+    "plate flat [0,0,-1] from [-88.5,-88.5,3] to [88.5,88.5,3] 0t7z-lpm3-75-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [60.9,70.9],
+    "y": [-53.8,-43.8]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Säule 1",
+   "faces": [
+    "plate flat [0,0,1] from [-88.5,-88.5,6] to [88.5,88.5,6] 0t7z-lpm3-74-@69vo"
+   ],
+   "spot": [52.15,52.15,6],
+   "newtons": [0,0,-8.825985]
+  },
+  {
+   "name": "Säule 2",
+   "faces": [
+    "plate flat [0,0,1] from [-88.5,-88.5,6] to [88.5,88.5,6] 0t7z-lpm3-74-@69vo"
+   ],
+   "spot": [-52.15,52.15,6],
+   "newtons": [0,0,-8.825985]
+  },
+  {
+   "name": "Säule 3",
+   "faces": [
+    "plate flat [0,0,1] from [-88.5,-88.5,6] to [88.5,88.5,6] 0t7z-lpm3-74-@69vo"
+   ],
+   "spot": [-52.15,-52.15,6],
+   "newtons": [0,0,-8.825985]
+  },
+  {
+   "name": "Säule 4",
+   "faces": [
+    "plate flat [0,0,1] from [-88.5,-88.5,6] to [88.5,88.5,6] 0t7z-lpm3-74-@69vo"
+   ],
+   "spot": [52.15,-52.15,6],
+   "newtons": [0,0,-8.825985]
+  }
+ ]
+}

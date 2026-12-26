@@ -1,0 +1,41 @@
+partdown 2
+part "Kugelkäfig" {
+  material "PETG"
+  color "#65726f"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param ball_d: length = 6 in 5.5..6.5 "Kugeldurchmesser"
+  param grip: length = 0.15 in 0.05..0.3 "Überstand der oberen Lippe je Seite"
+  let seat_r = ball_d / 2 + 0.25
+  let low_r = ball_d / 2 - 0.12
+  let top_r = ball_d / 2 - grip
+
+  // Außen ein durchgehender Ring, innen 30 federnde Klammern
+  // why: jede Klammer ist innen offen, damit sie beim Eindrücken der Kugel nachgibt
+  sketch plan on xy {
+    ring_band = circle(r: 81.5) - circle(r: 78.4)
+    clips = spin(circle(r: seat_r + 1.2, center: [75, 0]), count: 30)
+    gaps = spin(rect(5, 2.6, center: [71, 0]), count: 30)
+    outline = ring_band + clips - gaps
+  }
+  band = extrude(plan, 3.4)
+
+  // Taschen für die Kugeln, mit etwas Luft rundum
+  sketch seat_plan on xy(2.4) { pockets = spin(circle(r: seat_r, center: [75, 0]), count: 30) }
+  seats_cut = cut(seat_plan, depth: 1.4)
+  // why: unten enger als die Kugel, damit keine nach unten herausfällt
+  sketch low_plan on xy(1) { pockets = spin(circle(r: seat_r, center: [75, 0]), count: 30) }
+  low_lip = cut(low_plan, depth: 1, draft: atan(seat_r - low_r))
+  // why: obere Lippe, die Kugel rastet darunter ein
+  frame lip_plane = place(origin: [0, 0, 2.4], z: [0, 0, -1], x: [1, 0, 0])
+  sketch lip_plan on lip_plane { pockets = spin(circle(r: seat_r, center: [75, 0]), count: 30) }
+  top_lip = cut(lip_plan, depth: 0.6, draft: atan((seat_r - top_r) / 0.6))
+  // Trichter, der die Kugel beim Eindrücken führt
+  sketch lead_plan on xy(3.4) { pockets = spin(circle(r: ball_d / 2 + 0.2, center: [75, 0]), count: 30) }
+  lead_in = cut(lead_plan, depth: 0.4, draft: atan((0.2 + grip) / 0.4))
+
+  frame print_bed = place(band.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seats = spin(place(origin: [75, 0, 1.443], z: [0, 0, 1], x: [1, 0, 0]), count: 30, about: z)
+}

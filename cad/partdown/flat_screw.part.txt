@@ -1,0 +1,13 @@
+partdown 2
+part "Senkschraube M3" {
+  material "1018 steel"
+  color "#a9adb0"
+  bought
+  designation "ISO 10642 M3 x {length}"
+  param length: length = 10 in 8..20 "Länge"
+  sketch half on xz { half = polygon([[0, 0], [2.9, 0], [2.9, -0.2], [1.5, -1.6], [1.5, -length], [0, -length]]) }
+  body = revolve(half, axis: y)
+  sketch hex_plan on xy { hex = ngon(6, across: 2) }
+  hex = cut(hex_plan, depth: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
