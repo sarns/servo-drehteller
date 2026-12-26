@@ -4,7 +4,7 @@ Ein kleiner Drehteller, der Gegenstände Schritt für Schritt dreht und dabei di
 
 > **Status (2026-12-26): Entwurf, noch nicht gebaut.** Festigkeit, Wärme und Bewegung sind nur gerechnet und simuliert. Die Schaltung ist nicht aufgebaut, und das Programm lief noch nie auf einem ESP32. Lass den Entwurf vor dem Benutzen von jemandem mit Fachkenntnis prüfen.
 >
-> **Gehäuse noch nicht drucken:** Zu den Löchern für Strom- und Kamerabuchse wurden keine passenden Buchsen gefunden. Die Löcher müssen erst angepasst werden.
+> **Vor dem Druck des Gehäuses beide Buchsen messen:** Die Strombuchse muss durch ein Loch von 11,3 mm passen und mit dem Rand aufliegen. Die Kamerabuchse (M8) braucht genug Gewinde für 3 mm Wand und die Mutter.
 
 ![Ansicht des Drehtellers](docs/bilder/ansicht.png)
 
@@ -35,7 +35,7 @@ bestellliste/   Bestellliste zum Abhaken als Webseite, dazu das Skript, das sie 
 zeichnung/      Technische Zeichnung: SolidCraft-Datei, PDF und das Skript, das beide erzeugt
 schaltplan/     Schaltplan als Webseite, dazu das Skript, das ihn erzeugt
 drehteller/     Programm für den ESP32 (Arduino)
-einkaufsliste/  Abhakbare Einkaufsliste mit Shops und Preisen (Stand 26.12.2026)
+einkaufsliste/  Zweite, unabhängig recherchierte Einkaufsliste als Webseite, mit teils anderen Shops
 docs/bilder/    Bilder für diese Seite
 ```
 

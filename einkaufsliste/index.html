@@ -36,7 +36,6 @@ input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ac
 .price{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tag{display:inline-block;font-size:.8rem;font-weight:650;border-radius:5px;padding:1px 7px;margin-right:6px}
 .check .tag{background:var(--warnbg);color:var(--warn)}
-.wait .tag{background:var(--stopbg);color:var(--stop)}
 .buy a{display:inline-block;padding:5px 0}
 .row.has .name{text-decoration:line-through;color:var(--mute);font-weight:400}
 .row.has .more{display:none}
@@ -58,21 +57,21 @@ button{font:inherit;color:var(--acc);background:var(--accbg);border:0;border-rad
 <p>Hak an, was du schon hast. Was offen bleibt, steht unten nach Shop sortiert, mit Link und Summe.</p>
 <p class="mute">Preise und Lagerstand wurden am 26.12.2026 auf den Shopseiten gelesen. Preise mit MwSt., ohne Versand.</p>
 <div class="stopbox">
-<p><strong>Zwei Buchsen noch nicht bestellen, Gehäuse noch nicht drucken.</strong></p>
-<p>Zu den Löchern für Strom- und Kamerabuchse habe ich keine passenden Buchsen gefunden. Erst müssen die Löcher im Modell an kaufbare Buchsen angepasst werden.</p>
+<p><strong>Erst die zwei Buchsen messen, dann das Gehäuse drucken.</strong></p>
+<p>Bei der Strombuchse fehlt das Gewindemaß im Shop, bei der Kamerabuchse ist das Gewinde knapp. Bestell beide zuerst und prüfe sie an den Maßen in der Liste. Passen sie nicht, muss das Loch im Modell geändert werden.</p>
 </div>
 <div class="bar"><output id="sum">…</output><label class="only"><input type="checkbox" id="only">Nur Fehlendes zeigen</label></div>
 <p class="mute" id="state" role="status" style="margin-top:10px">Haken werden geladen …</p>
 <div id="parts"></div>
 <h2>Bestellung nach Shop</h2>
-<p class="mute">Nur Teile ohne Haken. Die zwei gesperrten Buchsen sind nicht dabei.</p>
+<p class="mute">Nur Teile ohne Haken.</p>
 <div id="shops"></div>
 <p><button id="copy" type="button">Bestellliste kopieren</button> <span id="copied" class="mute" role="status"></span></p>
 </main>
 <script>
 const RB='https://www.roboter-bausatz.de/p/',RE='https://www.reichelt.de/de/de/shop/produkt/',BB='https://www.berrybase.de/',VO='https://www.voelkner.de/products/',GX='https://www.gedex-shop.de/de/schrauben/INNENSECHKANT/';
 const L='auf Lager';
-// p: Preis je Packung in Cent, q: Packungen. st: check = mit Hinweis, wait = nicht bestellen
+// p: Preis je Packung in Cent, q: Packungen. st: check = mit Hinweis
 const G=[
 ['Elektronik',[
  {id:'esp32',n:'ESP32 DevKit, 30 Pins',m:'1',s:'Roboter-Bausatz',u:RB+'esp32-nodemcu-entwicklungsboard-esp-wroom-32',a:'ESP32 WROOM-32, CP2102',p:795,k:L,t:'Es muss die Version mit 2 × 15 Pins sein, Stiftleisten schon verlötet.'},
@@ -89,14 +88,13 @@ const G=[
 ]],
 ['Strom',[
  {id:'netzteil',n:'Steckernetzteil 12 V, 2 A',m:'1',s:'BerryBase',u:BB+'steckernetzteil-12v-dc-2a-24w-hohlstecker-5-5x2-1mm',a:'12 V, 24 W, Hohlstecker 5,5 × 2,1 mm',p:890,k:L,t:'Bei einem eigenen Netzteil: 2 bis 3 A, Plus innen, kurzschlussfest.'},
- {id:'halter',n:'Sicherungshalter für Kabel, 5 × 20 mm',m:'1',st:'check',s:'Voelkner',u:VO+'1018417/TRU-Components-532983-Sicherungshalter-Passend-fuer-Sicherungen-Feinsicherung-5-x-20mm-5A-250-V-AC.html',a:'TRU Components 532983',p:62,k:L,t:'Darf höchstens 45 mm lang und 13 mm dick sein. Die Maße stehen nicht auf der Shopseite, also vor dem Druck der Bodenplatte nachmessen.'},
+ {id:'halter',n:'Sicherungshalter mit Litze, 5 × 20 mm',m:'1',s:'Reichelt',u:RE+'sicherungshalter_fuer_5_x_20_mm_32_v_6_3_a_schwarz-243302',a:'Schurter 8601.2001.08',p:265,k:L,t:'Ein anderer darf höchstens 48 mm lang und 16 mm dick sein.'},
  {id:'sicherung',n:'Feinsicherung 5 × 20 mm, 2 A flink',m:'1 + 2 Ersatz',s:'Voelkner',u:VO+'3424/Feinsicherung-5x20-Flink-2A-10-Stueck.html',a:'ESKA 520.620, 10 Stück',p:91,k:L},
- {id:'dcbuchse',n:'Einbaubuchse 5,5 × 2,1 mm für das Netzteil',m:'1',st:'wait',t:'Das Loch ist für ein M11-Gewinde gezeichnet. Die Buchsen mit Maßzeichnung haben M8 und fallen durch.',alt:['Kandidat nach der Änderung: goobay 11135, 1,30 €',RE+'einbaubuchse_loetanschluss_stift_2_1_mm-359356']}
+ {id:'dcbuchse',n:'Einbaubuchse 5,5 × 2,1 mm für das Netzteil',m:'1',st:'check',s:'Roboter-Bausatz',u:RB+'5x-dc-buchse-mit-gewinde-5-5x2-1mm-30v-10a',a:'DC-Buchse mit Gewinde, 5 Stück',p:309,k:L,t:'Bauform wie im Modell: von außen einstecken, Mutter innen. Das Gewindemaß nennt der Shop nicht. Das Loch hat 11,3 mm: Das Gewinde muss durchpassen, der Rand muss aufliegen.'}
 ]],
 ['Kamera',[
- {id:'klinkenkabel',n:'Klinkenkabel 3,5 mm, Stecker auf Stecker, stereo',m:'1',s:'BerryBase',u:BB+'detail/019234a362467175985a73bb0bc6eeb2',a:'Audiokabel, 0,6 m',p:80,k:'nur noch 1 Stück, 1,5 m ebenfalls auf Lager'},
- {id:'klinkenadapter',n:'Adapter auf 2,5-mm-Klinkenstecker, stereo',m:'1',s:'BerryBase',u:BB+'klinken-adapter-3-5mm-stereo-klinkenkupplung-2-5mm-stereo-klinkenstecker',a:'goobay 11897',p:52,k:'12 Stück auf Lager',t:'Passt auf das Kabel darüber und steckt in der Olympus. Hast du ein Kabel 3,5 auf 2,5 mm, hak beide Zeilen ab.',alt:['Statt beider: ein Kabel 3,5 auf 2,5 mm, 2 m, 1,18 €, bei lets-sell','https://www.lets-sell.de/2m-klinke-3-5mm-audio-adapter-kabel-aux-3-pol-stereo-auf-2-5mm-klinke-schwarz/LS250000762']},
- {id:'klinkenbuchse',n:'Einbaubuchse 3,5 mm Klinke, stereo',m:'1',st:'wait',t:'Gezeichnet ist ein M8-Hals für 3 mm Wand. So eine Buchse habe ich nicht gefunden. Die gefundene mit Maßzeichnung hat M6 und einen zu kurzen Hals.'}
+ {id:'klinkenkabel',n:'Klinkenkabel 3,5 mm auf 2,5 mm, Stecker auf Stecker, stereo',m:'1',s:'Reichelt',u:RE+'audio_kabel_2_5_mm_stereo_klinkenstecker_auf_3_5_mm_2_m-134158',a:'AVK 313-0200, 2 m',p:130,k:L,t:'Der 2,5-mm-Stecker passt in die Olympus.'},
+ {id:'klinkenbuchse',n:'Einbaubuchse 3,5 mm Klinke, stereo, M8',m:'1',st:'check',s:'Reichelt',u:RE+'einbau-klinkenbuchse_stereo_3_pol_3_5_mm-228160',a:'CLIFF FC681374V',p:140,k:L,t:'Passt laut Zeichnung ins Loch, aber knapp: Der Hals ist 4,5 mm lang, die Wand 3 mm. Für die Mutter bleiben 1,5 mm, also zwei Gewindegänge.'}
 ]],
 ['Mechanik',[
  {id:'motor',n:'Schrittmotor NEMA 17',m:'1',st:'own',t:'Dein vorhandener Motor, deshalb ohne Bestelllink. Miss ihn vor dem Drucken nach: Gehäuselänge, Wellenlänge, Wellendurchmesser.'},
@@ -114,7 +112,7 @@ const G=[
  {id:'jumper',n:'Steckkabel Buchse auf Buchse, 20 cm',m:'5',s:'BerryBase',u:BB+'40pin-jumper-dupont-kabel-female-female-trennbar/laenge-0-20-m',a:'40 Adern, 20 cm',p:180,k:'49 Stück auf Lager',t:'Für den Drehgeber.'},
  {id:'usb',n:'USB-Datenkabel für den ESP32',m:'1',st:'check',s:'BerryBase',u:BB+'blackcotton-micro-usb-2.0-kabel-schwarz-1-0m',a:'Micro-USB 2.0, 1 m',p:190,k:'61 Stück auf Lager',t:'Micro-USB gilt für den ESP32 oben. Ob das Kabel Daten überträgt, steht nicht eindeutig im Shop. Ein vorhandenes Datenkabel ist sicherer.'},
  {id:'schrumpf',n:'Schrumpfschlauch, sortiert',m:'1 Satz',s:'Reichelt',u:RE+'schrumpfschlauch-sortiment_2_1_10cm_100st_-149031',a:'Delock 86264, 100 Stück',p:465,k:L},
- {id:'binder',n:'Kabelbinder 2,5 mm breit',m:'3',s:'Reichelt',u:RE+'kabelbinder_100x2_5_mm_nat-423970',a:'100 × 2,5 mm, 100 Stück',p:70,k:L},
+ {id:'binder',n:'Kabelbinder 2,5 mm breit, etwa 200 mm lang',m:'3',s:'Reichelt',u:RE+'kabelbinder_mit_flachem_kopf_l_205_x_b_2_5_mm_100_stueck-316447',a:'Delock 19471, 205 mm, 100 Stück',p:225,k:L,t:'100 mm sind zu kurz: Zwei laufen um die ganze Platine.'},
  {id:'tape',n:'Doppelseitiges Klebeband, 1 mm dick',m:'ein Stück',s:'BerryBase',u:BB+'montage-klebeband-doppelseitig-1mm-acryl-transparent-10m',a:'Acryl, 1 mm, 10 m',p:790,k:'nur noch 1 Stück',t:'Hält den Spannungswandler. Jedes 1 mm dicke Montageband aus der Schublade reicht.'},
  {id:'lot',n:'Lötzinn',m:'etwas',s:'BerryBase',u:BB+'detail/019c4c39967e71bbb08cce62bcc8e1b8',a:'goobay bleifrei 0,8 mm, 50 g',p:1590,k:'13 Stück auf Lager'}
 ]],
@@ -133,8 +131,8 @@ const secs=G.map(([title,items])=>{
     const row=el('div','row '+(i.st||''),el('label','',cb,el('span','name',i.n),el('span','need',i.m||'')));
     const more=el('div','more');
     if(i.p)more.append(el('p','buy',link(i.a,i.u),' bei '+i.s+', ',el('span','price',i.q?i.q+' × '+eur(i.p)+' = '+eur(cost(i)):eur(i.p)),', '+i.k));
-    if(i.t){const tag={check:'Prüfen',wait:'Noch nicht bestellen'}[i.st];more.append(el('p','mute',tag?el('span','tag',tag):null,i.t))}
-    if(i.alt)more.append(el('p','mute',i.st=='wait'?'':'Alternative: ',link(...i.alt)));
+    if(i.t){const tag=i.st=='check'?'Prüfen':'';more.append(el('p','mute',tag?el('span','tag',tag):null,i.t))}
+    if(i.alt)more.append(el('p','mute','Alternative: ',link(...i.alt)));
     if(more.childNodes.length)row.append(more);else row.firstChild.style.paddingBottom='13px';
     list.append(row);rows[i.id]={row,cb};
   }
@@ -150,7 +148,7 @@ function draw(){
   const m=byShop(),o=[...m.values()].flat();
   $('sum').textContent=o.length?o.length+' Teile offen, '+eur(total(o))+' in '+m.size+(m.size==1?' Shop':' Shops'):'Nichts mehr zu bestellen';
   $('shops').replaceChildren(...[...m].map(([s,it])=>el('div','shop',el('header','',el('span','',s),el('span','price',eur(total(it)))),el('ul','',...it.map(i=>el('li','',link((i.q?i.q+' × ':'')+i.n+': '+i.a,i.u),el('span','price',eur(cost(i)))))))));
-  if(!m.size)$('shops').append(el('p','','Alles abgehakt, was bestellbar ist.'));
+  if(!m.size)$('shops').append(el('p','','Alles abgehakt.'));
   $('copy').disabled=!m.size;
 }
 let col=null;const KEY='drehteller-have';
