@@ -8,7 +8,9 @@ Ein kleiner Drehteller, der Gegenstände Schritt für Schritt dreht und dabei di
 
 ![Ansicht des Drehtellers](docs/bilder/ansicht.png)
 
-**[3D-Modell und Bauanleitung im Browser öffnen](https://claude.ai/artifact/J4LPir2EepZyXHv8oRAQ3f)**: Der Tab „Build it“ zeigt die vollständige Einkaufsliste und alle Schritte, „Try it“ die Bewegung.
+**[3D-Modell und Bauanleitung im Browser öffnen](https://claude.ai/artifact/J4LPir2EepZyXHv8oRAQ3f)**: Der Tab „Build it“ zeigt alle Teile und Schritte, „Try it“ die Bewegung.
+
+**[Bestellliste](BESTELLLISTE.md)**: alle Kaufteile mit Shop, Artikelnummer und Preis.
 
 ## Eckdaten
 
@@ -29,6 +31,8 @@ Ein kleiner Drehteller, der Gegenstände Schritt für Schritt dreht und dabei di
 print/          Druckdateien: 3MF für den Bambu Lab P2S, dazu STL je Teil
 cad/            STEP-Datei der ganzen Baugruppe
 cad/partdown/   Quelldateien des Modells (Partdown, Format von Claude 3D Builds)
+bestellliste/   Bestellliste zum Abhaken als Webseite, dazu das Skript, das sie erzeugt
+zeichnung/      Technische Zeichnung: SolidCraft-Datei, PDF und das Skript, das beide erzeugt
 schaltplan/     Schaltplan als Webseite, dazu das Skript, das ihn erzeugt
 drehteller/     Programm für den ESP32 (Arduino)
 einkaufsliste/  Abhakbare Einkaufsliste mit Shops und Preisen (Stand 26.12.2026)
@@ -62,6 +66,12 @@ Nimm PETG. PLA kann am warmen Motor weich werden.
 
 Die 3MF-Dateien enthalten Wände und Füllung. Bei den STL-Dateien stellst du sie selbst ein. Alle Teile liegen schon richtig herum.
 
+## Technische Zeichnung
+
+[`drehteller-zeichnung.pdf`](zeichnung/drehteller-zeichnung.pdf) hat 7 Blätter: den Zusammenbau mit Stückliste (A1) und je ein bemaßtes Blatt für die 6 Druckteile (A2 und A3). [`drehteller.sc`](zeichnung/drehteller.sc) enthält dieselbe Zeichnung zusammen mit dem 3D-Modell für [SolidCraft](https://github.com/tangency-labs/solidcraft) ab Version 0.73.
+
+Die Maße sind Nennmaße aus dem Modell, Toleranzen sind nicht festgelegt. Nach einer Änderung an `cad/drehteller.step` erzeugt `python3 zeichnung/zeichnung.py` beide Dateien neu. Das Skript braucht `solidcraft-cli`.
+
 ## Elektronik
 
 ![Schaltplan](docs/bilder/schaltplan.svg)
@@ -75,7 +85,7 @@ Wichtige Bauteile:
 - Spannungswandler MP1584, vor dem Einstecken des ESP32 auf 5,0 V eingestellt
 - Drehgeber KY-040 mit Taster
 - 2 Optokoppler PC817 mit je einem Widerstand 220 Ω
-- Sicherungshalter 5 × 20 mm mit Sicherung 2 A flink
+- Sicherungshalter 5 × 20 mm mit Litze (höchstens 48 × 16 mm) und Sicherung 2 A flink
 - Schottky-Diode SB540 oder 1N5822
 - Kondensator 100 µF, 35 V
 - Strombuchse 5,5 × 2,1 mm (Gewinde M11) und Klinkenbuchse 3,5 mm (Gewinde M8)
