@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einkaufsliste Foto-Drehteller</title>
+<meta name="claude:search" content="Abhakbare Einkaufsliste für den Foto-Drehteller: Teile, Mengen, Shops, Preise und Lagerstand">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#17211e;--mute:#586660;--line:#d5dcd8;--acc:#0b6b57;--accbg:#e0efea;--warn:#8a5200;--warnbg:#fbeed6;--stop:#a3271c;--stopbg:#fae4e0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121816;--card:#1b2320;--ink:#e6ece9;--mute:#9fada7;--line:#33403a;--acc:#6fd0b6;--accbg:#1c3a32;--warn:#f0bd6a;--warnbg:#3a2c12;--stop:#f59a8d;--stopbg:#43201b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121816;--card:#1b2320;--ink:#e6ece9;--mute:#9fada7;--line:#33403a;--acc:#6fd0b6;--accbg:#1c3a32;--warn:#f0bd6a;--warnbg:#3a2c12;--stop:#f59a8d;--stopbg:#43201b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3rem;margin:44px 0 6px;letter-spacing:-.01em}
+h3{font-size:1rem;margin:26px 0 8px}
+p{margin:0 0 10px;max-width:66ch}
+.mute{color:var(--mute);font-size:.9rem}
+a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+.stopbox{background:var(--stopbg);border-radius:10px;padding:14px 16px;margin:20px 0}
+.stopbox strong{color:var(--stop)}
+.stopbox p:last-child{margin:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar output{font-weight:650;font-variant-numeric:tabular-nums}
+.only{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row label{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:13px 14px 4px;cursor:pointer;min-height:44px;align-items:start}
+input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc)}
+.name{font-weight:600;overflow-wrap:anywhere}
+.need{color:var(--mute);font-size:.9rem;white-space:nowrap}
+.more{padding:0 14px 14px 52px;font-size:.93rem}
+.more p{margin:0 0 4px}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:.8rem;font-weight:650;border-radius:5px;padding:1px 7px;margin-right:6px}
+.check .tag{background:var(--warnbg);color:var(--warn)}
+.buy a{display:inline-block;padding:5px 0}
+.row.has .name{text-decoration:line-through;color:var(--mute);font-weight:400}
+.row.has .more{display:none}
+.row.has label{padding-bottom:13px}
+.hide .row.has,.hide section.done{display:none}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.shop header{display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.shop ul{list-style:none;padding:0;margin:8px 0 0}
+.shop li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line)}
+.shop li a{padding:10px 0;min-width:0}
+.shop li span{padding:10px 0}
+button{font:inherit;color:var(--acc);background:var(--accbg);border:0;border-radius:8px;min-height:44px;padding:8px 16px;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Einkaufsliste Foto-Drehteller</h1>
+<p>Hak an, was du schon hast. Was offen bleibt, steht unten nach Shop sortiert, mit Link und Summe.</p>
+<p class="mute">Preise und Lagerstand wurden am 26.12.2026 auf den Shopseiten gelesen. Preise mit MwSt., ohne Versand.</p>
+<div class="stopbox">
+<p><strong>Erst die zwei Buchsen messen, dann das Gehäuse drucken.</strong></p>
+<p>Bei der Strombuchse fehlt das Gewindemaß im Shop, bei der Kamerabuchse ist das Gewinde knapp. Bestell beide zuerst und prüfe sie an den Maßen in der Liste. Passen sie nicht, muss das Loch im Modell geändert werden.</p>
+</div>
+<div class="bar"><output id="sum">…</output><label class="only"><input type="checkbox" id="only">Nur Fehlendes zeigen</label></div>
+<p class="mute" id="state" role="status" style="margin-top:10px">Haken werden geladen …</p>
+<div id="parts"></div>
+<h2>Bestellung nach Shop</h2>
+<p class="mute">Nur Teile ohne Haken.</p>
+<div id="shops"></div>
+<p><button id="copy" type="button">Bestellliste kopieren</button> <span id="copied" class="mute" role="status"></span></p>
+</main>
+<script>
+const RB='https://www.roboter-bausatz.de/p/',RE='https://www.reichelt.de/de/de/shop/produkt/',BB='https://www.berrybase.de/',VO='https://www.voelkner.de/products/',GX='https://www.gedex-shop.de/de/schrauben/INNENSECHKANT/';
+const L='auf Lager';
+// p: Preis je Packung in Cent, q: Packungen. st: check = mit Hinweis
+const G=[
+['Elektronik',[
+ {id:'esp32',n:'ESP32 DevKit, 30 Pins',m:'1',s:'Roboter-Bausatz',u:RB+'esp32-nodemcu-entwicklungsboard-esp-wroom-32',a:'ESP32 WROOM-32, CP2102',p:795,k:L,t:'Es muss die Version mit 2 × 15 Pins sein, Stiftleisten schon verlötet.'},
+ {id:'tmc2209',n:'Motortreiber TMC2209 mit Kühlkörper',m:'1',s:'Roboter-Bausatz',u:RB+'mks-tmc2209-schrittmotortreiber',a:'MKS TMC2209',p:595,k:L,t:'Kühlkörper liegt bei.',alt:['BIGTREETECH V1.3, 6,96 €',RB+'bigtreetech-tmc2209-v1.3-schrittmotortreiber-uart']},
+ {id:'mp1584',n:'Spannungswandler auf 5 V, 22 × 17 mm',m:'1',s:'Roboter-Bausatz',u:RB+'mini-spannungswandler-step-down-modul-3a',a:'Mini Step-down Modul 3 A',p:135,k:L,t:'Einstellbar. Vor dem Anschließen des ESP32 auf 5,0 V drehen.',alt:['MP1584EN bei Eckstein, 1,95 €','https://eckstein-shop.de/MiniDC-DCStep-downSpannungsreglerMP1584ENBuckPowerModuleOutout02C8-20V3AEN']},
+ {id:'lochraster',n:'Lochrasterplatine 5 × 7 cm',m:'1',s:'Roboter-Bausatz',u:RB+'doppelseitige-lochrasterplatine-5-x-7-cm',a:'Doppelseitig, 5 × 7 cm',p:182,k:L},
+ {id:'buchsenleisten',n:'Buchsenleisten 2,54 mm: 2 × 15-polig, 2 × 8-polig',m:'4 Stücke',s:'Roboter-Bausatz',u:RB+'40-pin-2.54-mm-buchsenleiste-einreihig',a:'Leiste 1 × 40 zum Zuschneiden',p:65,q:2,k:L,t:'Eine Leiste in 15 + 15 teilen, die andere in 8 + 8. Beim Schneiden geht je ein Kontakt verloren.'},
+ {id:'optokoppler',n:'Optokoppler PC817 oder LTV817, DIP-4',m:'2',s:'Reichelt',u:RE+'1-fach_optokoppler_5kv_35v_50ma_50-600_dip-4-76173',a:'LTV 817',p:16,q:2,k:L},
+ {id:'diode',n:'Schottky-Diode 1N5822',m:'1',s:'Reichelt',u:RE+'schottkydiode_40_v_3_a_do-201ad-41852',a:'1N5822, 40 V, 3 A',p:15,k:L},
+ {id:'elko',n:'Kondensator 100 µF, 35 V',m:'1',s:'Reichelt',u:RE+'elko_radial_100_f_35v_105_c_low_esr-140121',a:'RAD FR 100/35',p:30,k:L},
+ {id:'r220',n:'Widerstand 220 Ω',m:'2',s:'BerryBase',u:BB+'metallschichtwiderstand-220-0-ohm-1-4w-1-0207-axial-durchsteckmontage',a:'Metallschicht 220 Ω, 1/4 W',p:5,q:2,k:L},
+ {id:'ky040',n:'Drehgeber KY-040 mit Gewindehals',m:'1',st:'check',s:'Reichelt',u:RE+'entwicklerboards_-_kodierter_drehschalter-239260',a:'Joy-it COM-KY040RE',p:250,k:L,t:'Viele KY-040 haben kein Gewinde und passen dann nicht. Bei diesem deutet die Shopseite darauf hin, das Maß steht dort nicht. Gebraucht wird M7.'},
+ {id:'m7',n:'Mutter M7 für den Drehgeber',m:'1',s:'Reichelt',u:RE+'kontermutter_fuer_potentiometerknoepfe_schwarz-13757',a:'P4-MUTTER, M7',p:30,k:L,t:'Liegt dem Drehgeber oben nicht bei.'}
+]],
+['Strom',[
+ {id:'netzteil',n:'Steckernetzteil 12 V, 2 A',m:'1',s:'BerryBase',u:BB+'steckernetzteil-12v-dc-2a-24w-hohlstecker-5-5x2-1mm',a:'12 V, 24 W, Hohlstecker 5,5 × 2,1 mm',p:890,k:L,t:'Bei einem eigenen Netzteil: 2 bis 3 A, Plus innen, kurzschlussfest.'},
+ {id:'halter',n:'Sicherungshalter mit Litze, 5 × 20 mm',m:'1',s:'Reichelt',u:RE+'sicherungshalter_fuer_5_x_20_mm_32_v_6_3_a_schwarz-243302',a:'Schurter 8601.2001.08',p:265,k:L,t:'Ein anderer darf höchstens 48 mm lang und 16 mm dick sein.'},
+ {id:'sicherung',n:'Feinsicherung 5 × 20 mm, 2 A flink',m:'1 + 2 Ersatz',s:'Voelkner',u:VO+'3424/Feinsicherung-5x20-Flink-2A-10-Stueck.html',a:'ESKA 520.620, 10 Stück',p:91,k:L},
+ {id:'dcbuchse',n:'Einbaubuchse 5,5 × 2,1 mm für das Netzteil',m:'1',st:'check',s:'Roboter-Bausatz',u:RB+'5x-dc-buchse-mit-gewinde-5-5x2-1mm-30v-10a',a:'DC-Buchse mit Gewinde, 5 Stück',p:309,k:L,t:'Bauform wie im Modell: von außen einstecken, Mutter innen. Das Gewindemaß nennt der Shop nicht. Das Loch hat 11,3 mm: Das Gewinde muss durchpassen, der Rand muss aufliegen.'}
+]],
+['Kamera',[
+ {id:'klinkenkabel',n:'Klinkenkabel 3,5 mm auf 2,5 mm, Stecker auf Stecker, stereo',m:'1',s:'Reichelt',u:RE+'audio_kabel_2_5_mm_stereo_klinkenstecker_auf_3_5_mm_2_m-134158',a:'AVK 313-0200, 2 m',p:130,k:L,t:'Der 2,5-mm-Stecker passt in die Olympus.'},
+ {id:'klinkenbuchse',n:'Einbaubuchse 3,5 mm Klinke, stereo, M8',m:'1',st:'check',s:'Reichelt',u:RE+'einbau-klinkenbuchse_stereo_3_pol_3_5_mm-228160',a:'CLIFF FC681374V',p:140,k:L,t:'Passt laut Zeichnung ins Loch, aber knapp: Der Hals ist 4,5 mm lang, die Wand 3 mm. Für die Mutter bleiben 1,5 mm, also zwei Gewindegänge.'}
+]],
+['Mechanik',[
+ {id:'motor',n:'Schrittmotor NEMA 17',m:'1',st:'own',t:'Dein vorhandener Motor, deshalb ohne Bestelllink. Miss ihn vor dem Drucken nach: Gehäuselänge, Wellenlänge, Wellendurchmesser.'},
+ {id:'kugeln',n:'Stahlkugeln 6 mm',m:'30',s:'Voelkner',u:VO+'109896/Modelcraft-Stahlkugel-6mm.html',a:'Modelcraft, 10 Stück je Packung',p:179,q:4,k:L,t:'Vier Packungen, damit 10 Ersatzkugeln übrig sind.'},
+ {id:'fuesse',n:'Gummifüße 12 × 3 mm, selbstklebend',m:'12',s:'Voelkner',u:VO+'480397/Hammond-Electronics-1421T8BK-Geraetefuss-selbstklebend-rund-Schwarz-x-H-12.1mm-x-3.1mm-24St..html',a:'Hammond 1421T8BK, 24 Stück',p:606,k:L},
+ {id:'m3x8',n:'Zylinderschrauben M3 × 8, Innensechskant',m:'4',s:'GEDEX',u:GX+'Zylinderkopf-DIN-912/DIN-912-M3-Innensechskantschrauben-mit-Zylinderkopf-Edelstahl-rostfrei-A2/DIN-912-M3-Innensechskantschrauben-mit-Zylinderkopf-Edelstahl-rostfrei-A2-637/DIN-912-M3x8-A2-Innensechskant-Zylinderkopf-Edelstahl-ISO-4762.html',a:'DIN 912 A2, 50 Stück',p:256,k:'1 bis 3 Tage',t:'Motor an den Halter.'},
+ {id:'m3x10',n:'Zylinderschrauben M3 × 10, Innensechskant',m:'4',s:'GEDEX',u:'https://www.gedex-shop.de/de/advanced_search_result.php?keywords=DIN+912+M3x10+A2',a:'DIN 912 A2, 50 Stück (Suchseite)',p:299,k:'1 bis 3 Tage',t:'Halter ins Gehäuse.'},
+ {id:'m3x10s',n:'Senkschrauben M3 × 10, Innensechskant',m:'4',s:'GEDEX',u:GX+'ISO-10642-----DIN-7991----Senkschrauben-mit-Innensechskant/DIN-7991-Edelstahl-rostfrei-A2/DIN-7991-M3x10/',a:'DIN 7991 A2, 50 Stück',p:272,k:'1 bis 3 Tage',t:'Bodenplatte ans Gehäuse.',alt:['Voelkner, 100 Stück, 4,79 €, ab 07.01.2027',VO+'582732/TOOLCRAFT-1069180-Senkschrauben-M3-10mm-Innensechskant-Edelstahl-A4-100St..html']}
+]],
+['Material und Kabel',[
+ {id:'petg',n:'PETG-Filament 1,75 mm',m:'etwa 440 g',s:'Reichelt',u:RE+'filament_petg_schwarz_1_75_mm_1_kg-385863',a:'PETG schwarz, 1 kg',p:1695,k:L,t:'Kein PLA: Es wird am warmen Motor weich.'},
+ {id:'litze05',n:'Litze 0,5 mm², rot',m:'2 m',s:'Voelkner',u:VO+'1027050/TRU-Components-1571019-Litze-LiFY-1-x-0.50mm-Rot-10m.html',a:'TRU Components, 10 m',p:479,k:L,t:'Für die 12-V-Leitungen.'},
+ {id:'litze05s',n:'Litze 0,5 mm², schwarz',m:'2 m',s:'Voelkner',u:VO+'1051738/TRU-COMPONENTS-1570362-Litze-LiFY-1-x-0.50mm-Schwarz-10m.html',a:'TRU Components, 10 m',p:479,k:L},
+ {id:'litze014',n:'Litze 0,14 mm² für Signale',m:'2 m',s:'BerryBase',u:BB+'kupferlitze-isoliert-1x0-14mm-10m/farbe-gelb',a:'10 m, gelb',p:150,k:L,t:'Eine Farbe reicht. Weitere Farben gibt es auf derselben Seite.'},
+ {id:'jumper',n:'Steckkabel Buchse auf Buchse, 20 cm',m:'5',s:'BerryBase',u:BB+'40pin-jumper-dupont-kabel-female-female-trennbar/laenge-0-20-m',a:'40 Adern, 20 cm',p:180,k:'49 Stück auf Lager',t:'Für den Drehgeber.'},
+ {id:'usb',n:'USB-Datenkabel für den ESP32',m:'1',st:'check',s:'BerryBase',u:BB+'blackcotton-micro-usb-2.0-kabel-schwarz-1-0m',a:'Micro-USB 2.0, 1 m',p:190,k:'61 Stück auf Lager',t:'Micro-USB gilt für den ESP32 oben. Ob das Kabel Daten überträgt, steht nicht eindeutig im Shop. Ein vorhandenes Datenkabel ist sicherer.'},
+ {id:'schrumpf',n:'Schrumpfschlauch, sortiert',m:'1 Satz',s:'Reichelt',u:RE+'schrumpfschlauch-sortiment_2_1_10cm_100st_-149031',a:'Delock 86264, 100 Stück',p:465,k:L},
+ {id:'binder',n:'Kabelbinder 2,5 mm breit, etwa 200 mm lang',m:'3',s:'Reichelt',u:RE+'kabelbinder_mit_flachem_kopf_l_205_x_b_2_5_mm_100_stueck-316447',a:'Delock 19471, 205 mm, 100 Stück',p:225,k:L,t:'100 mm sind zu kurz: Zwei laufen um die ganze Platine.'},
+ {id:'tape',n:'Doppelseitiges Klebeband, 1 mm dick',m:'ein Stück',s:'BerryBase',u:BB+'montage-klebeband-doppelseitig-1mm-acryl-transparent-10m',a:'Acryl, 1 mm, 10 m',p:790,k:'nur noch 1 Stück',t:'Hält den Spannungswandler. Jedes 1 mm dicke Montageband aus der Schublade reicht.'},
+ {id:'lot',n:'Lötzinn',m:'etwas',s:'BerryBase',u:BB+'detail/019c4c39967e71bbb08cce62bcc8e1b8',a:'goobay bleifrei 0,8 mm, 50 g',p:1590,k:'13 Stück auf Lager'}
+]],
+['Werkzeug',[
+ {id:'w-mess',n:'Messschieber',st:'tool'},{id:'w-inbus',n:'Innensechskantschlüssel 2 mm und 2,5 mm',st:'tool'},{id:'w-schl',n:'Schlüssel 10 mm und 14 mm oder eine Zange',st:'tool'},{id:'w-loet',n:'Lötkolben',st:'tool'},{id:'w-multi',n:'Multimeter',st:'tool'},{id:'w-zange',n:'Seitenschneider und Abisolierzange',st:'tool'}
+]]];
+const $=i=>document.getElementById(i),have=new Set(),rows={},all=G.flatMap(g=>g[1]);
+const eur=c=>(c/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const cost=i=>i.p*(i.q||1);
+function el(t,c,...k){const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null));return e}
+function link(t,u){const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener';return a}
+const secs=G.map(([title,items])=>{
+  const list=el('div','list');
+  for(const i of items){
+    const cb=el('input');cb.type='checkbox';cb.id='c-'+i.id;cb.disabled=true;cb.onchange=()=>toggle(i.id,cb.checked);
+    const row=el('div','row '+(i.st||''),el('label','',cb,el('span','name',i.n),el('span','need',i.m||'')));
+    const more=el('div','more');
+    if(i.p)more.append(el('p','buy',link(i.a,i.u),' bei '+i.s+', ',el('span','price',i.q?i.q+' × '+eur(i.p)+' = '+eur(cost(i)):eur(i.p)),', '+i.k));
+    if(i.t){const tag=i.st=='check'?'Prüfen':'';more.append(el('p','mute',tag?el('span','tag',tag):null,i.t))}
+    if(i.alt)more.append(el('p','mute','Alternative: ',link(...i.alt)));
+    if(more.childNodes.length)row.append(more);else row.firstChild.style.paddingBottom='13px';
+    list.append(row);rows[i.id]={row,cb};
+  }
+  const s=el('section','',el('h3','',title),list);
+  if(title=='Werkzeug')s.insertBefore(el('p','mute','Nur zur Kontrolle, ohne Bestelllinks und nicht in der Summe.'),list);
+  $('parts').append(s);return [s,items];
+});
+function byShop(){const m=new Map();for(const i of all)if(i.p&&!have.has(i.id)){if(!m.has(i.s))m.set(i.s,[]);m.get(i.s).push(i)}return m}
+const total=a=>a.reduce((x,i)=>x+cost(i),0);
+function draw(){
+  for(const i of all){const r=rows[i.id],h=have.has(i.id);r.cb.checked=h;r.row.classList.toggle('has',h)}
+  for(const [s,it] of secs)s.classList.toggle('done',it.every(i=>have.has(i.id)));
+  const m=byShop(),o=[...m.values()].flat();
+  $('sum').textContent=o.length?o.length+' Teile offen, '+eur(total(o))+' in '+m.size+(m.size==1?' Shop':' Shops'):'Nichts mehr zu bestellen';
+  $('shops').replaceChildren(...[...m].map(([s,it])=>el('div','shop',el('header','',el('span','',s),el('span','price',eur(total(it)))),el('ul','',...it.map(i=>el('li','',link((i.q?i.q+' × ':'')+i.n+': '+i.a,i.u),el('span','price',eur(cost(i)))))))));
+  if(!m.size)$('shops').append(el('p','','Alles abgehakt.'));
+  $('copy').disabled=!m.size;
+}
+let col=null;const KEY='drehteller-have';
+const say=t=>$('state').textContent=t;
+function ready(){for(const r of Object.values(rows))r.cb.disabled=false}
+const queue={};
+function toggle(id,on){
+  on?have.add(id):have.delete(id);draw();
+  if(!col){try{localStorage.setItem(KEY,JSON.stringify([...have]))}catch(e){}return}
+  say('Wird gespeichert …');
+  const job=queue[id]=(queue[id]||Promise.resolve()).then(()=>col.doc(id).set({have:on})).then(()=>{if(queue[id]==job){delete queue[id];if(!Object.keys(queue).length)say('Gespeichert, auch für andere Geräte.')}}).catch(()=>{if(queue[id]==job)delete queue[id];say('Der letzte Haken wurde nicht gespeichert. Bitte noch einmal tippen.');on?have.delete(id):have.add(id);draw()});
+}
+function local(){if(col||done)return;done=true;try{for(const x of JSON.parse(localStorage.getItem(KEY)||'[]'))have.add(x)}catch(e){}ready();draw();say('Haken bleiben nur in diesem Browser. Für alle Geräte die Seite angemeldet bei Claude öffnen.')}
+let done=false;const timer=setTimeout(local,10000);
+(async()=>{
+  try{
+    const db=window.claude&&await claude.use('db');if(!db)return local();if(done)return;
+    const c=db.collection('have');
+    c.onSnapshot(s=>{
+      if(done&&!col)return;
+      if(!col&&s.metadata&&s.metadata.fromCache)return;
+      const first=!col;col=c;done=true;clearTimeout(timer);
+      const seen=new Set(s.docs.filter(d=>d.data().have===true).map(d=>d.id));
+      for(const i of all)if(!queue[i.id])seen.has(i.id)?have.add(i.id):have.delete(i.id);
+      draw();if(first){ready();say('Haken werden gespeichert, auch für andere Geräte.')}
+    },()=>{col?say('Verbindung verloren. Bitte die Seite neu laden.'):local()});
+  }catch(e){local()}
+})();
+$('only').onchange=e=>$('parts').classList.toggle('hide',e.target.checked);
+$('copy').onclick=async()=>{
+  const t=[...byShop()].map(([s,it])=>s+' ('+eur(total(it))+')\n'+it.map(i=>'- '+(i.q||1)+' × '+i.n+', '+i.a+', '+eur(cost(i))+'\n  '+i.u).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Kopiert.'}catch(e){$('copied').textContent='Kopieren ist hier nicht erlaubt.'}
+};
+draw();
+</script>
+</body>
+</html>
