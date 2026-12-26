@@ -30,6 +30,7 @@ print/          Druckdateien: 3MF für den Bambu Lab P2S, dazu STL je Teil
 cad/            STEP-Datei der ganzen Baugruppe
 cad/partdown/   Quelldateien des Modells (Partdown, Format von Claude 3D Builds)
 bestellliste/   Bestellliste zum Abhaken als Webseite, dazu das Skript, das sie erzeugt
+zeichnung/      Technische Zeichnung: SolidCraft-Datei, PDF und das Skript, das beide erzeugt
 schaltplan/     Schaltplan als Webseite, dazu das Skript, das ihn erzeugt
 drehteller/     Programm für den ESP32 (Arduino)
 docs/bilder/    Bilder für diese Seite
@@ -61,6 +62,12 @@ Nimm PETG. PLA kann am warmen Motor weich werden.
 | [4](print/drehteller-p2s-plate-4.3mf) | Kugelkäfig, Motorhalter | [cage](print/cage.stl), [motor_plate](print/motor_plate.stl) | 3, 4 | 40 % |
 
 Die 3MF-Dateien enthalten Wände und Füllung. Bei den STL-Dateien stellst du sie selbst ein. Alle Teile liegen schon richtig herum.
+
+## Technische Zeichnung
+
+[`drehteller-zeichnung.pdf`](zeichnung/drehteller-zeichnung.pdf) hat 7 Blätter: den Zusammenbau mit Stückliste (A1) und je ein bemaßtes Blatt für die 6 Druckteile (A2 und A3). [`drehteller.sc`](zeichnung/drehteller.sc) enthält dieselbe Zeichnung zusammen mit dem 3D-Modell für [SolidCraft](https://github.com/tangency-labs/solidcraft) ab Version 0.73.
+
+Die Maße sind Nennmaße aus dem Modell, Toleranzen sind nicht festgelegt. Nach einer Änderung an `cad/drehteller.step` erzeugt `python3 zeichnung/zeichnung.py` beide Dateien neu. Das Skript braucht `solidcraft-cli`.
 
 ## Elektronik
 

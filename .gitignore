@@ -7,3 +7,6 @@ __pycache__/
 *.gcode.3mf
 
 .claude/settings.local.json
+
+# SolidCraft
+*.sc.bak
